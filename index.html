@@ -328,6 +328,14 @@ footer p{margin:4px 0}
 </section>
 
 <!-- HİPODROM -->
+<!-- SAHA AT (yayın): güncel kilo ve idman programı, data/saha.json -->
+<section class="page" id="p-saha-at">
+<div class="band"><div class="wrap">
+<a class="mback" href="#saha">← Saha</a>
+<div id="sa-det"></div>
+</div></div>
+</section>
+
 <!-- SAHA: sahadaki atlarımız -->
 <section class="page" id="p-saha">
 <div class="band"><div class="wrap">
@@ -1161,6 +1169,26 @@ fetch('data/kosular.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r
   const L=IDS.filter(i=>A[i]).map(i=>{const a=A[i],K=(d.kosular||[]).filter(k=>k.at_id===i);return {id:i,ad:a.ad,irk:a.irk,yas:String(a.yas).replace(/\s+/g,' '),baba:a.baba,anne:a.anne,ant:a.antrenor,n:K.length,w:K.filter(k=>k.sira==='1').length,son:K[0]?[K[0].tarih,K[0].sehir,K[0].sira+'.'].join(' · '):''}});
   if(L.length)draw(L,'Kaynak: TJK, son güncelleme '+d.guncelleme+'.');
 }).catch(()=>{});
+})();
+</script>
+<script>
+/* Saha: atın sayfası (yayın sürümü: sadece güncel kilo ve idman programı) */
+(()=>{
+const $=id=>document.getElementById(id),E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D={};
+const name=id=>{const a=document.querySelector(`#s-list a[data-sa="${id}"]`);return a?a.textContent:'At'};
+const draw=id=>{const P=D[id]||{};document.title=name(id)+' · Çelikoğlu Ekürisi';
+  $('sa-det').innerHTML=`<h1 style="font-size:clamp(36px,4.5vw,52px);margin:0 0 6px">${E(name(id))}</h1>
+<p style="margin:0 0 24px"><a href="https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=${E(id)}" target="_blank" rel="noopener">TJK sayfası</a></p>
+<div class="mform"><section><h2>Güncel kilo</h2><p style="margin:0"><b>${P.kg?E(P.kg)+' kg':'<span class="em">Girilmedi</span>'}</b></p>${P.kgd?`<p class="meta" style="margin:8px 0 0">${E(P.kgd)} itibarıyla</p>`:''}</section>
+<section><h2>İdman programı</h2><p style="margin:0;white-space:pre-line">${P.idman?E(P.idman):'<span class="em">Girilmedi</span>'}</p></section></div>`};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith('saha/')){$('p-saha-at').classList.remove('on');return}
+  const id=h.slice(5);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-saha-at'));
+  document.querySelectorAll('.nav nav a').forEach(a=>{if(a.dataset.p==='saha')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);draw(id)};
+const linkify=()=>document.querySelectorAll('#s-list a[href*="QueryParameter_AtId="]').forEach(a=>{const id=a.href.match(/AtId=(\d+)/)[1];a.dataset.sa=id;a.href='#saha/'+id;a.removeAttribute('target')});
+linkify();new MutationObserver(linkify).observe($('s-list'),{childList:true});
+window.addEventListener('hashchange',route);route();
+fetch('data/saha.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(d=>{D=d||{};route()}).catch(()=>{});
 })();
 </script>
 <script src="i18n.js"></script>
