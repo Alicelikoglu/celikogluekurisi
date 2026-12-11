@@ -1122,10 +1122,8 @@ fetch('data/kosular.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r
   if(B.length&&$('bred')){
     const ours=a=>/ÇELİKOĞLU/.test(a.sahip||'');
     const yr=a=>{const m=String(a.dogum||'').match(/(\d{4})/);return m?+m[1]:new Date().getFullYear()-parseInt(a.yas)};
-    B.sort((a,b)=>(a.oldu-b.oldu)||(yr(a)-yr(b))||a.ad.localeCompare(b.ad,'tr'));
-    const tr=a=>{const st=a.oldu?'<span class="tag r">Öldü</span>':ours(a)?'<span class="tag g">Bizde</span>':`<span class="tag">${E(cap(a.sahip||'Satıldı'))}</span>`;
-      const ek=[a.son_kosu&&'Son koşu '+a.son_kosu,a.ikramiye&&a.ikramiye+' ₺'].filter(Boolean).map(E).join(' · ');
-      return `<tr><td><b><a href="${E(a.tjk)}" target="_blank" rel="noopener">${E(a.ad)}</a></b></td><td>${E(a.irk)} · ${E(String(a.yas).replace(/\s+/g,' '))}</td><td>${E(a.baba)}${a.anne?' – '+E(a.anne):''}</td><td>${st}${ek?`<div class="m" style="font-size:13px;color:var(--mute)">${ek}</div>`:''}</td></tr>`};
+    B.sort((a,b)=>(yr(a)-yr(b))||a.ad.localeCompare(b.ad,'tr'));
+    const tr=a=>`<tr><td><b><a href="${E(a.tjk)}" target="_blank" rel="noopener">${E(a.ad)}</a></b></td><td>${E(a.irk)} · ${E(String(a.yas).replace(/\s+/g,' '))}</td><td>${E(a.baba)}${a.anne?' – '+E(a.anne):''}</td><td></td></tr>`;
     const f26=[...$('bred').querySelectorAll('tr')].filter(r=>/Harada/.test(r.textContent)).map(r=>r.outerHTML).join('');
     $('bred').innerHTML=B.map(tr).join('')+f26;
   }
