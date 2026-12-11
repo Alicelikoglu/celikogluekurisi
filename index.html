@@ -1177,11 +1177,12 @@ fetch('data/kosular.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r
 const $=id=>document.getElementById(id),E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D={};
 const name=id=>{const a=document.querySelector(`#s-list a[data-sa="${id}"]`);return a?a.textContent:'At'};
-const draw=id=>{const P=D[id]||{};document.title=name(id)+' · Çelikoğlu Ekürisi';
+const toD=x=>{const [d,m,y]=String(x).split('.');return new Date(+y,m-1,+d)};const srt=L=>(Array.isArray(L)?L:[]).slice().sort((a,b)=>toD(b[0])-toD(a[0]));const T=(L,h)=>`<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>${h}</th></tr></thead><tbody>${L.map(r=>`<tr><td>${E(r[0])}</td><td>${E(r[1])}</td></tr>`).join('')}</tbody></table></div>`;
+const draw=id=>{const P=D[id]||{},KG=srt(P.kg),ID=srt(P.idman);document.title=name(id)+' · Çelikoğlu Ekürisi';
   $('sa-det').innerHTML=`<h1 style="font-size:clamp(36px,4.5vw,52px);margin:0 0 6px">${E(name(id))}</h1>
 <p style="margin:0 0 24px"><a href="https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=${E(id)}" target="_blank" rel="noopener">TJK sayfası</a></p>
-<div class="mform"><section><h2>Güncel kilo</h2><p style="margin:0"><b>${P.kg?E(P.kg)+' kg':'<span class="em">Girilmedi</span>'}</b></p>${P.kgd?`<p class="meta" style="margin:8px 0 0">${E(P.kgd)} itibarıyla</p>`:''}</section>
-<section><h2>İdman programı</h2><p style="margin:0;white-space:pre-line">${P.idman?E(P.idman):'<span class="em">Girilmedi</span>'}</p></section></div>`};
+<div class="mform"><section><h2>Güncel kilo</h2>${KG.length?`<p style="margin:0 0 10px;font-size:20px"><b>${E(KG[0][1])} kg</b> <span class="meta">(${E(KG[0][0])})</span></p>${T(KG,'Kilo (kg)')}`:'<p class="em" style="margin:0">Girilmedi</p>'}</section>
+<section><h2>İdman programı</h2>${ID.length?T(ID,'İdman'):'<p class="em" style="margin:0">Girilmedi</p>'}</section></div>`};
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith('saha/')){$('p-saha-at').classList.remove('on');return}
   const id=h.slice(5);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-saha-at'));
   document.querySelectorAll('.nav nav a').forEach(a=>{if(a.dataset.p==='saha')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0);draw(id)};
