@@ -1118,7 +1118,7 @@ fetch('data/kosular.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r
   const Y=(d.yaklasan||[]).slice().sort((a,b)=>toD(a.tarih)-toD(b.tarih)||String(a.saat).localeCompare(b.saat));
   $('g-next').innerHTML=Y.length?Y.map(y=>{const t=toD(y.tarih);return `<li><div class="d">${t.getDate()}<small>${t.toLocaleDateString('tr-TR',{month:'short',weekday:'short'})}</small></div><div><strong>${E(cap(y.at))}</strong><div class="m">${E(y.sehir)} · ${E(y.kosu_no)}. koşu ${E(y.saat)} · ${E(y.kosul)}</div><div class="m">${[y.jokey&&'Jokey: '+y.jokey,y.kilo&&y.kilo+' kg',y.start&&'Start: '+y.start].filter(Boolean).map(E).join(' · ')} · <a href="${E(y.program)}" target="_blank" rel="noopener">Program</a></div></div></li>`}).join(''):'<li><div></div><div class="m">Önümüzdeki günlerde kayıtlı koşu yok.</div></li>';
   /* Yetiştiricilik > Yetiştirdiğimiz atlar: TJK'daki yetiştirici kaydından */
-  const B=(d.atlar||[]).filter(a=>(a.kaynak||[]).includes('yetistirdik'));
+  const B=(d.atlar||[]).filter(a=>(a.kaynak||[]).includes('yetistirdik')&&!a.oldu);
   if(B.length&&$('bred')){
     const ours=a=>/ÇELİKOĞLU/.test(a.sahip||'');
     const yr=a=>{const m=String(a.dogum||'').match(/(\d{4})/);return m?+m[1]:new Date().getFullYear()-parseInt(a.yas)};
