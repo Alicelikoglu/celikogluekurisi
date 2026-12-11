@@ -16,6 +16,7 @@ const D=[
 // menü ve genel
 ['Ana sayfa','Home','Главная'],
 ['Hipodrom','Racing','Скачки'],
+['İstatistik','Statistics','Статистика'],
 ['Yetiştiricilik','Breeding','Разведение'],
 ['Hara','Stud Farm','Конный завод'],
 ['Kısrak Kadromuz','Broodmares','Наши кобылы'],
