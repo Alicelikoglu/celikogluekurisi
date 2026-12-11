@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çelikoğlu Ekürisi</title>
+<meta name="claude:search" content="Bir yarış atı ekürisinin web sitesi: Hipodrom, Yetiştiricilik, Hara ve Aygırlar. Yaklaşan koşular, sonuçlar, antrenmandaki atlar, kısraklar, taylar ve aygırların pedigri ve aşım bilgileri. kırmızı, yeşil ve siyah jokey forması renklerinde, çim pist ve padok çizimleriyle yarış bülteni görünümünde bir site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: a proud family racing stable's website, confident and sporty
+   IDEA the printed race card (yarış bülteni) and the stable's own jockey silks
+   PICTURE illustrated scenes per page: horses racing on turf, a stud-farm paddock, a stallion standing
+   COLOUR white ground, silks crimson #b3122e, turf green #1f5b3a, rail white; night turf under dark sky
+   TYPE Barlow Condensed (race card lettering) + Source Sans 3
+   LAYOUT full-bleed scene band with title in the sky corner, then race-card sections; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1411);--ink:light-dark(#161616,#efeee9);--mute:light-dark(#5a5e5b,#a9b0ab);--line:light-dark(#e3e5e3,#26302a);--red:light-dark(#b3122e,#e3445c);--silk:#e8302a;--trim:#3ccf3c;--turf:light-dark(#1f5b3a,#2c7a4f);--turf2:light-dark(#2d7a4e,#1e5a39);--panel:light-dark(#f4f6f4,#161d18);--sky1:light-dark(#cfe6f2,#0b1424);--sky2:light-dark(#f4f9fb,#1b2a3d);--hill:light-dark(#9cc7a5,#173524);--hill2:light-dark(#7db58b,#12301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:18px}
+h3{font-size:24px}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:700;padding:10px 14px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{background:var(--panel)}
+@media(max-width:600px){.nav nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.nav nav a{flex:none;padding:8px 9px;font-size:15px}}
+.nav nav a[aria-current=page]{background:var(--red);color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{position:relative;height:clamp(300px,42vw,460px);overflow:hidden;background:var(--sky1)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .cap{position:absolute;top:clamp(20px,4vw,48px);left:max(5vw,16px);right:max(5vw,16px);max-width:1240px}
+.hero .cap p{font-size:18px;max-width:34em;margin:10px 0 0;font-weight:600}
+.banner{background:#0b0d0a;line-height:0}
+.logo-banner{background:#fff;border-bottom:1px solid var(--line);padding:clamp(28px,5vw,56px) 20px clamp(20px,3vw,32px);text-align:center}
+.logo-banner img{display:block;width:auto;max-width:min(560px,86vw);height:auto;max-height:340px;margin:0 auto}
+.logo-banner p{margin:18px auto 0;max-width:36em;color:#4a4f45;font-size:clamp(16px,1.6vw,19px)}
+.banner img{display:block;width:100%;max-width:1600px;height:auto;margin:0 auto}
+.banner video{display:block;width:100%;max-width:1600px;height:clamp(240px,40vw,560px);object-fit:cover;margin:0 auto;background:#0b0d0a}
+.part{display:grid;gap:6px;font-size:15px}
+.part div{background:var(--panel);border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.part span{color:var(--mute)}
+.cycle{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.cycle li{position:relative;padding:58px 12px 0 0}
+.cycle li::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:rgba(255,255,255,.35)}
+.cycle li:last-child::before{right:auto;width:22px}
+.cycle i{position:absolute;left:0;top:4px;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--turf);display:grid;place-items:center;font-style:normal;font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:20px}
+.cycle b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1.1}
+.cycle span{display:block;font-weight:700;color:#fff;opacity:.95;white-space:nowrap}
+.cycle p{margin:6px 0 0;color:rgba(255,255,255,.85);font-size:15px}
+@media(max-width:900px){.cycle{grid-template-columns:minmax(0,1fr)}.cycle li{padding:0 0 22px 56px}.cycle li::before{left:17px;right:auto;top:0;bottom:0;width:4px;height:auto}.cycle li:last-child::before{display:none}.cycle i{top:0}}
+.years{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.years button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.years button:hover{border-color:var(--red)}
+.years button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.yt{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle;border:1px solid var(--line);color:var(--muted,inherit);white-space:nowrap}
+.yt.open{border-color:var(--turf);color:var(--turf)}
+.years button .lk{margin-left:6px;font-size:13px;opacity:.75}
+.finnote{margin:0 0 20px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--turf);border-radius:8px;background:var(--panel);font-size:15px}
+.ytab tbody tr{cursor:pointer}
+.ytab.tv tbody tr{cursor:default}
+.ytab tr.sel td{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.ytab tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+.pbar{position:relative;height:26px;background:var(--panel);border-radius:5px;overflow:hidden}
+.pbar i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--turf) 55%,transparent)}
+.pbar span{position:relative;display:block;padding:3px 8px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats .wide{grid-column:span 2}
+#hip-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){#hip-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fin3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){#fin-stats.fin3{grid-template-columns:minmax(0,1fr)}}
+.fneg{color:var(--red)}
+.fadd{margin:0 0 20px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.fadd>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.fadd>summary::-webkit-details-marker{display:none}
+.fadd>summary::after{content:"+";font-size:24px;line-height:1}
+.fadd[open]>summary::after{content:"−"}
+.fadd form{padding:0 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:end}
+.fadd label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.fadd input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.fadd .wide{grid-column:1/-1}
+.ftype{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:44px}
+.ftype label{flex:1;flex-direction:row;justify-content:center;align-items:center;cursor:pointer;font-size:16px;margin:0}
+.ftype input{position:absolute;opacity:0;width:1px;height:1px}
+.ftype label:has(input:checked){background:var(--ink);color:var(--bg)}
+.ftype label:has(input:focus-visible){outline:2px solid var(--turf);outline-offset:-2px}
+.fadd .go{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 22px;border-radius:8px;border:0;background:var(--turf);color:#fff;cursor:pointer}
+.fadd .go:disabled{opacity:.6;cursor:default}
+.fcalc{font-size:13px;font-weight:400;color:var(--muted,#666);min-height:1.2em}
+.fmine{padding:0 18px 16px}
+.fmine h3{font-size:15px;margin:6px 0 8px}
+.fmine ul{list-style:none;margin:0;padding:0}
+.fmine li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.fmine li span{flex:1;min-width:0}
+.fmine button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.fmine button.sure{border-color:var(--red);color:var(--red);font-weight:700}
+.ptag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;border:1px solid var(--turf);color:var(--turf);margin-left:6px;vertical-align:1px}
+.fpos{color:var(--turf)}
+.cat{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) max-content;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cat .bar{height:14px;background:var(--panel);border-radius:4px;overflow:hidden}
+.cat .bar i{display:block;height:100%;background:var(--red)}
+.cat b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.flow{display:grid;gap:2px}
+.fl{display:grid;grid-template-columns:4.5em minmax(0,1fr) 10em;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}
+.fl[data-y]{cursor:pointer}
+.fl[data-y]:hover{background:var(--panel)}
+.fl .bars{display:grid;gap:4px}
+.fl .bars i{display:block;height:12px;border-radius:3px;min-width:2px}
+.fl .bars .k{background:var(--turf)}
+.fl .bars .g{background:var(--red)}
+.fl b{font-family:"Barlow Condensed",sans-serif;font-size:22px}
+.fl span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mute);margin:-8px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.morebtn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;margin-top:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:600px){.fl{grid-template-columns:3.6em minmax(0,1fr)}.fl span{grid-column:1/-1;text-align:left;font-size:14px}}
+.page{display:none}
+.page.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.stats div{background:var(--bg);padding:16px 18px}
+.stats b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:clamp(32px,4vw,44px);line-height:1;white-space:nowrap}
+.stats span{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.races{list-style:none;margin:0;padding:0}
+.races li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.races .d{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;line-height:.95;color:var(--red)}
+.races .d small{display:block;font-size:15px;color:var(--mute);font-weight:600}
+.races strong{font-size:18px}
+.races .m{color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;color:var(--mute);font-size:14px;border-bottom:2px solid var(--ink);padding:8px 10px}
+.nalh>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}
+.nalh>summary::-webkit-details-marker,.nalv>summary::-webkit-details-marker{display:none}
+.nalh{border-top:1px solid var(--line)}
+.nalh>summary{font-weight:700}
+.nalh>summary .meta{margin-left:auto}
+.nalh>summary::after,.nalv>summary::after{content:'▸';color:var(--mute);transition:transform .15s}
+.nalh[open]>summary::after,.nalv[open]>summary::after{transform:rotate(90deg)}
+.nalv{border-top:1px solid var(--line)}
+.nalv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0}
+.nalv>summary .meta{margin-left:auto}
+.nalv>p{margin:0 0 12px;padding-left:2px}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:700;background:var(--panel)}
+.pos.p1{background:var(--red);color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel);white-space:nowrap}
+.tag.g{background:color-mix(in srgb,var(--turf) 18%,transparent);color:var(--turf)}
+.tag.r{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.green{background:var(--turf);color:#fff}
+.green .stats{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.25)}
+.green .stats div{background:var(--turf)}
+.green .stats span{color:rgba(255,255,255,.8)}
+.mtop{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.mcard{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.mcard:hover,.mcard:focus-visible{border-color:var(--red)}
+.mph{aspect-ratio:4/3;background:var(--panel);display:grid;place-items:center;overflow:hidden;position:relative}
+.mph img{width:100%;height:100%;object-fit:cover;display:block}
+.mph .ini{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:56px;color:var(--mute);opacity:.45;letter-spacing:.02em}
+.mph .nop{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.mcard .mb{padding:12px 14px 14px;display:grid;gap:6px}
+.mcard h3{margin:0;font-size:22px;font-family:"Barlow Condensed",sans-serif}
+.mcard .mm{font-size:14px;color:var(--mute)}
+.mback{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:var(--red);margin-bottom:8px}
+.mdet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+.mdet .mph{border-radius:12px;aspect-ratio:4/3}
+.mdet .mph .ini{font-size:96px}
+.mform{display:grid;gap:24px}
+.mform section{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mform h2{font-size:24px;margin:0 0 10px}
+.mform dl{display:grid;grid-template-columns:minmax(9em,auto) 1fr;gap:0;margin:0}
+.mform dt,.mform dd{padding:9px 0;border-top:1px solid var(--line);margin:0}
+.mform dt{color:var(--mute);font-size:15px;padding-right:16px}
+.mform dd{font-weight:700}
+.mform dl>:nth-child(-n+2){border-top:0}
+.mform .em{color:var(--mute);font-weight:400}
+.gbar{height:10px;border-radius:99px;background:var(--panel);overflow:hidden;margin-top:8px}
+.gbar i{display:block;height:100%;background:var(--turf);border-radius:99px}
+@media(max-width:760px){.mdet{grid-template-columns:minmax(0,1fr)}.mform dl{grid-template-columns:minmax(0,1fr)}.mform dt{border-top:1px solid var(--line);padding-bottom:0}.mform dd{border-top:0;padding-top:2px}.mform dl>:first-child{border-top:0}}
+.fac{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px}
+.fac div{border-top:3px solid #fff;padding-top:12px}
+.fac b{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1;display:block}
+.fac p{margin:6px 0 0;color:rgba(255,255,255,.85)}
+.stal{display:grid;gap:28px}
+.st{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.st .pic{position:relative;aspect-ratio:4/3;align-self:start;background:linear-gradient(var(--sky1),var(--sky2))}
+.st .pic svg,.st .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st .pic em{position:absolute;left:12px;bottom:12px;font-style:normal;font-size:13px;font-weight:700;background:var(--bg);padding:4px 10px;border-radius:99px}
+.st .info{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.st h3{font-size:clamp(30px,3vw,40px)}
+.meta{color:var(--mute);font-size:15px}
+.fee{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.fee b{font-family:"Barlow Condensed",sans-serif;font-size:36px;line-height:1;white-space:nowrap;color:var(--red)}
+.cnt{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cnt div{background:var(--panel);padding:10px 12px}
+.cnt b{font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1;display:block}
+.cnt span{font-size:13px;color:var(--mute)}
+.wins{margin:0;padding-left:18px;font-size:15px}
+.ped{padding:22px 24px;display:flex;flex-direction:column;gap:10px;grid-column:1/-1;border-top:1px solid var(--line)}
+.ped h4{margin:0;font-size:15px;color:var(--mute)}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:4px;font-size:13px;line-height:1.25}
+.tree div{border-radius:5px;padding:5px 8px;display:flex;align-items:center;background:var(--panel)}
+.tree .s{border-left:3px solid var(--turf)}
+.tree .d{border-left:3px solid var(--red)}
+.tree .g1{grid-row:span 4;font-weight:700;font-size:14px}
+.tree .g2{grid-row:span 2;font-weight:600}
+.empty{background:var(--panel);border-radius:8px;padding:16px;font-size:15px}
+.land{margin:0;max-width:500px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.land img{display:block;width:100%;height:auto}
+.land figcaption{font-size:14px;color:var(--mute);padding:10px 14px}
+.home-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1100px) and (min-width:821px){.home-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.home-links a{text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.home-links a:hover{transform:translateY(-3px);border-color:var(--red)}
+.home-links .pic{height:170px;position:relative;background:linear-gradient(var(--sky1),var(--sky2))}
+.home-links .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.home-links .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.home-links .t{padding:16px 18px 20px}
+.home-links h3{font-size:30px}
+.home-links p{margin:6px 0 0;color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+footer{background:#121614;color:#e9ebe8;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+footer a{color:#fff}
+footer h3{font-size:22px;margin-bottom:8px}
+footer p{margin:4px 0}
+.gallop{animation:gal 1.1s ease-in-out infinite alternate}
+@keyframes gal{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.gallop{animation:none}.home-links a{transition:none}}
+@media(max-width:820px){.home-links{grid-template-columns:minmax(0,1fr)}.home-links a{flex-direction:row}.home-links .pic{height:auto;width:40%;min-height:130px;flex:none}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr)}.st .pic{aspect-ratio:4/3}.tree{font-size:12px}.tree div{padding:4px 6px}}
+@media(max-width:600px){.brand{font-size:21px}.nav nav a{padding:8px 7px;font-size:15px}.nav{gap:4px 16px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.home-links a{flex-direction:column}.home-links .pic{width:auto;height:140px}footer .wrap{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="run" viewBox="0 0 240 160">
+<path d="M70 74Q42 66 26 96Q46 84 72 86Z" fill="currentColor" opacity=".85"/>
+<g stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M150 92 188 108 212 118"/><path d="M142 96 168 122 160 140"/>
+<path d="M86 92 58 110 38 114"/><path d="M98 96 92 124 108 138"/>
+</g>
+<ellipse cx="118" cy="80" rx="56" ry="25" fill="currentColor"/>
+<path d="M152 68 182 30 200 36 182 88Z" fill="currentColor"/>
+<path d="M182 28Q196 18 216 30L224 44Q216 50 206 46L190 44Z" fill="currentColor"/>
+<path d="M188 26 193 12 198 26Z" fill="currentColor"/>
+<path d="M160 64 186 30" stroke="#000" stroke-opacity=".25" stroke-width="5"/>
+<ellipse cx="112" cy="70" rx="40" ry="8" fill="#fff" opacity=".12"/>
+</symbol>
+<symbol id="jockey" viewBox="0 0 240 160">
+<path d="M104 56Q118 30 150 34L156 48Q130 50 122 66Z" fill="#151515"/>
+<path d="M124 40Q138 32 150 34L156 48Q140 48 130 60Q128 49 124 40Z" fill="var(--silk)" stroke="var(--trim)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M144 42 174 50" stroke="#151515" stroke-width="8" stroke-linecap="round"/>
+<path d="M146 39 172 46" stroke="var(--trim)" stroke-width="2" stroke-linecap="round"/>
+<path d="M147 28a9 9 0 0 1 18 0Z" fill="var(--silk)"/><path d="M152 27 157 19.5 162 27Z" fill="#151515" stroke="var(--trim)" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M145 29h22" stroke="var(--silk)" stroke-width="3" stroke-linecap="round"/>
+<path d="M112 62 130 70 138 82" stroke="#f4f4f2" stroke-width="7" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="stand" viewBox="0 0 240 160">
+<path d="M64 70Q46 80 48 120Q56 96 70 84Z" fill="currentColor" opacity=".85"/>
+<g stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M80 92 78 148"/><path d="M96 96 100 148"/><path d="M150 96 148 148"/><path d="M164 92 168 148"/>
+</g>
+<ellipse cx="122" cy="80" rx="58" ry="24" fill="currentColor"/>
+<path d="M160 72 176 22 194 24 186 86Z" fill="currentColor"/>
+<path d="M176 20Q186 8 198 16L212 50Q206 56 198 50L186 30Z" fill="currentColor"/>
+<path d="M180 16 182 4 188 15Z" fill="currentColor"/>
+<path d="M168 66 180 24" stroke="#000" stroke-opacity=".25" stroke-width="5"/>
+<ellipse cx="116" cy="70" rx="42" ry="8" fill="#fff" opacity=".12"/>
+</symbol>
+<symbol id="silks" viewBox="0 0 40 40">
+<path d="M11 9.5 3 27l5 2.5 4.5-9Z" fill="#151515" stroke="#3ccf3c" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M29 9.5 37 27l-5 2.5-4.5-9Z" fill="#151515" stroke="#3ccf3c" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M11 9.5 16 7h8l5 2.5V37H11Z" fill="#151515"/>
+<path d="M11.5 9.6 16 7h8l4.5 2.6L20 36.5Z" fill="#e8302a" stroke="#3ccf3c" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M15.6 7.2q4.4 2.6 8.8 0" fill="none" stroke="#3ccf3c" stroke-width="2.2" stroke-linecap="round"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="top">
+<div class="nav">
+<a class="brand" href="#"><svg aria-hidden="true"><use href="#silks"/></svg>Çelikoğlu Ekürisi</a>
+<nav aria-label="Ana menü">
+<a href="#" data-p="">Ana sayfa</a>
+<a href="#hipodrom" data-p="hipodrom">Hipodrom</a>
+<a href="#yetistiricilik" data-p="yetistiricilik">Yetiştiricilik</a>
+<a href="#hara" data-p="hara">Hara</a>
+<a href="#kisraklar" data-p="kisraklar">Kısrak Kadromuz</a>
+<a href="#taylar" data-p="taylar">Taylarımız</a>
+<a href="#aygirlar" data-p="aygirlar">Aygırlar</a>
+<a href="#masraflar" data-p="masraflar">Masraflar</a>
+</nav>
+</div>
+</header>
+
+<main>
+<!-- ANA SAYFA -->
+<section class="page" id="p-home">
+<div class="logo-banner"><img src="img/logo.png" alt="Çelikoğlu Ekürisi" width="1110" height="782"><p>Pistten haraya, aygırdan taya: atlarımızın bütün hikâyesi.</p></div>
+<div class="band"><div class="wrap">
+<div class="stats" id="home-stats"></div>
+<div class="home-links" style="margin-top:28px">
+<a href="#hipodrom"><div class="pic" id="m-hip"><img src="img/hipodrom-kart.jpg" alt="Çelikoğlu formalı jokeyle at çim pistte rakibinin önünde" width="1200" height="801" loading="lazy" style="object-position:45% 40%"></div><div class="t"><h3>Hipodrom</h3><p>Yaklaşan koşular, son sonuçlar ve antrenmandaki atlarımız.</p></div></a>
+<a href="#yetistiricilik"><div class="pic" id="m-yet"><img src="img/yetistiricilik-banner.jpg" alt="Padokta koşan genç taylar" width="1000" height="641" loading="lazy"></div><div class="t"><h3>Yetiştiricilik</h3><p>Aşımdan ilk koşuya, yetiştirdiğimiz atlar.</p></div></a>
+<a href="#kisraklar"><div class="pic" id="m-kisrak"><img src="img/kisrak-kart.jpg" alt="Çelikoğlu Ekürisi logosu ve Kısrak Kadromuz yazısı" width="1200" height="700" loading="lazy" style="object-position:50% 50%"></div><div class="t"><h3>Kısrak Kadromuz</h3><p>Damızlık kısraklarımız, gebelikleri ve bilgi formları.</p></div></a>
+<a href="#aygirlar"><div class="pic" id="m-ayg"><img src="img/aygirlar-banner.jpg" alt="Aygırlarımız: Broome, Deo Volente ve Ten Sovereigns" width="2048" height="768" loading="lazy" style="object-position:50% 35%"></div><div class="t"><h3>Aygırlar</h3><p>Damızlık aygırlarımız, pedigrileri ve aşım ücretleri.</p></div></a>
+</div>
+</div></div>
+</section>
+
+<!-- HİPODROM -->
+<section class="page" id="p-hipodrom">
+<div class="banner"><img src="img/hipodrom-banner.jpg" alt="Çelikoğlu Ekürisi formalı iki at çim pistte bitişe koşuyor" width="1600" height="742"></div>
+<div class="band"><div class="wrap">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:20px">Hipodrom</h1>
+<h2>Sahip istatistikleri</h2>
+<div class="years" id="years" role="group" aria-label="Yıl seçin"></div>
+<div class="stats" id="hip-stats"></div>
+<div class="scroll" style="margin-top:22px"><table class="ytab"><thead><tr><th>Yıl</th><th class="n">At</th><th class="n">Koşu</th><th class="n">1.</th><th class="n">2.</th><th class="n">3.</th><th class="n">4.</th><th class="n">5.</th><th class="n">Kazanma</th><th class="n">Tabela</th><th style="min-width:180px">İkramiye</th></tr></thead><tbody id="ytab"></tbody></table></div>
+<p class="note">Sahip: Ali Rıza Çelikoğlu. Kaynak: hipodromx.com sahip istatistikleri (TJK yarış verileri), 8 Aralık 2026 itibarıyla. Tabela: ilk beşe girilen koşuların oranı.</p>
+<h3 style="font-size:clamp(26px,3vw,34px);margin:40px 0 6px">Tevfik Çelikoğlu (1996–2021)</h3>
+<p class="meta" style="margin:0 0 14px">Ekürimizin önceki yıllarda Tevfik Çelikoğlu adına koşan atlarının sonuçları.</p>
+<div class="scroll"><table class="ytab tv"><thead><tr><th>Yıl</th><th class="n">At</th><th class="n">Koşu</th><th class="n">1.</th><th class="n">2.</th><th class="n">3.</th><th class="n">4.</th><th class="n">5.</th><th class="n">Kazanma</th><th class="n">Tabela</th><th style="min-width:180px">İkramiye</th></tr></thead><tbody id="ttab"></tbody></table></div>
+<p class="note">Sahip: Tevfik Çelikoğlu. Kaynak: hipodromx.com sahip istatistikleri (TJK yarış verileri), 8 Aralık 2026 itibarıyla. İkramiyeler kaynakta gösterildiği gibi, o yılın parasıyladır; bu yüzden toplamı verilmedi.</p>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Yaklaşan koşular</h2>
+<ul class="races" id="upcoming"></ul>
+</div>
+<div>
+<h2>Son sonuçlar</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>At</th><th>Koşu</th><th class="n">Derece</th><th>Jokey</th></tr></thead><tbody id="results"></tbody></table></div>
+</div>
+</div></div>
+<div class="band green"><div class="wrap">
+<h2>Antrenmandaki atlar</h2>
+<div class="scroll"><table class="stack" style="color:#fff"><thead><tr><th style="color:#fff;border-color:#fff">At</th><th style="color:#fff;border-color:#fff">Irk / Yaş</th><th style="color:#fff;border-color:#fff">Don</th><th style="color:#fff;border-color:#fff">Baba</th><th style="color:#fff;border-color:#fff">Antrenör</th><th class="n" style="color:#fff;border-color:#fff">Koşu / 1.lik</th></tr></thead><tbody id="training"></tbody></table></div>
+</div></div>
+</section>
+
+<!-- YETİŞTİRİCİLİK -->
+<section class="page" id="p-yetistiricilik">
+<div class="banner"><video src="img/yetistiricilik.mp4" poster="img/yetistiricilik-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Haranın havadan görüntüsü: padokta koşan atlar"></video></div>
+<div class="band"><div class="wrap"><h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:20px">Yetiştiricilik</h1></div><div class="wrap cols">
+<div>
+<h2>Yetiştiricilik programımız</h2>
+<p style="margin:0 0 12px">Çelikoğlu Ekürisi olarak yetiştiriciliği yarışçılığın temeli olarak görüyoruz. Pistte başarılı olacak bir atın hikâyesi, doğru kısrağa doğru aygırın seçilmesiyle başlar.</p>
+<p style="margin:0 0 12px">Bu yüzden damızlık kadromuzu uluslararası arenada kendini kanıtlamış aygırlarla güçlendirdik. July Cup ve Middle Park Stakes galibi Ten Sovereigns, Grand Prix de Saint-Cloud galibi Broome ve Blue Point oğlu Deo Volente, İzmit ve Silivri aşım istasyonlarında hizmet veriyor.</p>
+<p style="margin:0">Her kısrağımız için aşım planını pedigri, yarış performansı ve yapı uyumuna bakarak hazırlıyoruz. Taylarımız doğduğu günden pistle tanışana kadar aynı özenle büyütülüyor. Hedefimiz, Türk yarışçılığına sağlam, hızlı ve dayanıklı atlar kazandırmak.</p>
+</div>
+<div>
+<h2>Yetiştirici istatistikleri</h2>
+<h3 style="margin:0 0 10px">Ali Rıza Çelikoğlu</h3>
+<div class="years" id="ar-y" role="group" aria-label="Yıl seçin"></div>
+<div class="stats" id="ar-stats"></div>
+<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Yıl</th><th class="n">At</th><th class="n">Koşu</th><th class="n">1.</th><th class="n">2.</th><th class="n">3.</th><th class="n">İkramiye</th></tr></thead><tbody id="ar-t"></tbody></table></div>
+<h3 style="margin:28px 0 10px">Tevfik Çelikoğlu <span style="font-weight:600;color:var(--mute);font-size:.8em">1994–2026 toplamı</span></h3>
+<div class="stats" id="tc-stats"></div>
+<p class="note" id="tc-note" style="margin-top:8px"></p>
+<p class="note" style="margin-top:12px">Kaynak: hipodromx yetiştirici kartları (A.R.Çelikoğlu, T.Çelikoğlu), 09.12.2026. Yıllar, atların koştuğu sezonu gösterir. İkramiyeler o yılın TL tutarlarıyla toplanmıştır.</p>
+</div>
+</div></div>
+<div class="band green"><div class="wrap">
+<h2>Aşımdan ilk koşuya</h2>
+<ol class="cycle" id="cycle"></ol>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Yetiştirdiğimiz atlar</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>At</th><th>Irk / Yaş</th><th>Baba</th><th>Durum</th></tr></thead><tbody id="bred"></tbody></table></div>
+</div></div>
+</section>
+
+<!-- HARA -->
+<section class="page" id="p-hara">
+<div class="banner"><img src="img/hara-banner.jpg" alt="Haranın havadan görüntüsü: beyaz çitli padoklar, ahırlar ve hara binaları" width="1600" height="800"></div>
+<div class="band green"><div class="wrap">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:20px">Haramız</h1>
+<p style="max-width:46em;font-size:17px;margin:0 0 14px">Çelikoğlu Ekürisi, 1991 yılında Tevfik Çelikoğlu tarafından kuruldu. İlk çiftliğimiz Çatalca’daydı; atlarımız uzun yıllar orada doğdu ve büyüdü. Kurucumuzun yetiştirdiği My Billionaire 85 koşuluk kariyerinde 21 birincilik ve grup dereceleri kazanarak ekürimizin adını pistlerde duyurdu; Juno ve El Maestro da aynı emeğin ürünleriydi.</p>
+<p style="max-width:46em;font-size:17px;margin:0 0 14px">Büyüyen kadromuz ve atlarımıza daha geniş bir yaşam alanı sunma isteğimizle bugün Silivri Seymen’deki haramıza taşındık. Haramız 297 dönümlük bir arazi üzerinde kurulu. Arazinin büyüklüğüne göre at sayımızı bilinçli olarak az tutuyoruz; böylece her at kendine yetecek kadar otlak ve padok alanına sahip oluyor, bakıcılarımız da her biriyle tek tek ilgilenebiliyor. Haranın her köşesi düzenli olarak bakılır, padoklar dinlendirilerek kullanılır.</p>
+<p style="max-width:46em;font-size:17px;margin:0 0 14px">At, doğası gereği hareket etmek için yaratılmış bir canlıdır. Geniş alanlarda serbestçe koşan, otlayan ve sürüsüyle birlikte vakit geçiren taylar güçlü kemik ve kas yapısı, sağlıklı bir solunum sistemi ve sakin bir mizaç kazanır. Tevfik Çelikoğlu’nun yetiştirdiği Masterpiece’in 13 birinciliği ve Prince Of Darkness’ın 58 koşuluk uzun kariyerinde kazandığı 12 birincilik, bu sağlam temelin pistteki karşılığıdır.</p>
+<p style="max-width:46em;font-size:17px;margin:0 0 14px">Tevfik Çelikoğlu’nun 2021 yılında vefatının ardından ekürimiz Ali Rıza Çelikoğlu’nun yönetimine geçti; kurucumuzun bıraktığı emaneti aynı özen ve tutkuyla sürdürüyoruz. Bu dönemde yetiştirdiğimiz atlar grup koşularında da başarıyı getirdi: G2 ve G3 birincisi, G1 ikincisi Grace Of God; G3 birincisi, G1 ikincisi Deo Volente ve G2 birincisi Pyrohan.</p>
+<p style="max-width:46em;font-size:17px;margin:0 0 24px">Kısraklarımız gebelik boyunca sakin padoklarda, düzenli veteriner kontrolüyle bakılır; doğum mevsiminde ekibimiz gece gündüz nöbettedir. Blaze Thunder, Playmaker, Make Me Fly ve Aint Nobody gibi yetiştirdiğimiz atlar, burada kazandıkları sağlam temelle bugün pistte koşuyor.</p>
+</div></div>
+<div class="band"><div class="wrap">
+<div style="max-width:46em">
+<h2>Ziyaret</h2>
+<p>Hara ziyaretleri randevu ile, hafta içi 10.00–16.00 saatleri arasında yapılır. Doğum mevsiminde (ocak–mayıs) ziyaretler sınırlıdır.</p>
+<ol class="steps">
+<li><span>Telefonla arayın: <b><a href="tel:+905372186761" style="white-space:nowrap">0 (537) 218 67 61</a></b></span></li>
+<li><span>Gün ve saati birlikte belirleyelim.</span></li>
+<li><span>Hara girişinde bakıcılarımız sizi karşılasın.</span></li>
+</ol>
+<h3 style="margin-top:22px">İletişim</h3>
+<p style="margin:4px 0"><b>Topaz Hara</b> — Seymen Köyü Mahallesi, Mondros Caddesi No:180, Silivri / İstanbul</p>
+<p style="margin:4px 0">Telefon: <a href="tel:+905372186761" style="white-space:nowrap">0 (537) 218 67 61</a></p>
+<p style="margin:4px 0">E-posta: <a href="mailto:ali_celikoglu@windowslive.com">ali_celikoglu@windowslive.com</a></p>
+<p style="margin:4px 0">Yol tarifi: <a href="https://maps.apple/p/LM~zEIMiqJH-2-" target="_blank" rel="noopener">Apple Haritalar</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=41.136391,28.132665" target="_blank" rel="noopener">Google Haritalar</a></p>
+</div>
+</div></div>
+<div class="band green" id="arazi"><div class="wrap">
+<h2>Hara arazisi</h2>
+<div class="fac" id="fac" style="margin-bottom:28px"></div>
+<figure class="land" style="max-width:none"><img src="img/hara-kart.jpg" alt="Haranın kuşbakışı görünümü: padoklar ve ahır binaları" width="1233" height="660" loading="lazy"><figcaption>Silivri, Seymen</figcaption></figure>
+</div></div>
+</section>
+
+<!-- MASRAFLAR -->
+<section class="page" id="p-masraflar">
+<div class="band" style="padding-bottom:0"><div class="wrap">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:8px">Masraflar ve kazançlar</h1>
+<p class="meta" style="margin:0 0 20px" id="fin-upd">Hara ve TJK hesabı yükleniyor…</p>
+<div class="years" id="fin-years" role="group" aria-label="Dönem seçin"></div>
+<details class="fadd" id="fin-add" hidden>
+<summary>Gelir / gider ekle <span class="meta" id="fin-add-st" style="font-weight:400;font-size:14px;margin-left:auto"></span></summary>
+<form id="fin-form" novalidate autocomplete="off">
+<div class="ftype" role="radiogroup" aria-label="Tür"><label><input type="radio" name="ft" value="gider" checked>Gider</label><label><input type="radio" name="ft" value="gelir">Gelir</label></div>
+<label>Tarih<input type="date" id="fa-d" required></label>
+<label>Kategori<input id="fa-c" list="fa-cats" placeholder="Örn. Yem, Nakliye" required></label>
+<label>Tutar (₺)<input id="fa-u" inputmode="decimal" placeholder="Örn. 8.160 ya da 272x30" required><span class="fcalc" id="fa-calc"></span></label>
+<label class="wide">Açıklama<input id="fa-a" placeholder="Örn. 272 adet balya taşındı"></label>
+<div class="wide" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button type="submit" class="go" id="fa-go">Kaydet</button><span role="status" id="fa-msg" style="font-size:15px"></span></div>
+<datalist id="fa-cats"></datalist>
+</form>
+<div class="fmine" id="fin-mine" hidden><h3>Panelden eklenen son kayıtlar</h3><ul id="fin-mine-l"></ul></div>
+</details>
+<p class="finnote" id="fin-note">2021–2025 yılları kapandı; bu yılların kayıtları kesinleşti ve değiştirilmiyor. Yalnızca 2026 hesabı güncelleniyor.</p>
+</div></div>
+<div class="band" style="padding-top:8px"><div class="wrap">
+<div id="fin-empty" class="empty" style="font-size:17px;padding:28px">Kayıtlar yükleniyor…</div>
+<div id="fin-body" hidden>
+<div class="stats fin3" id="fin-stats"></div>
+<h2 style="margin-top:36px" id="fin-ttl">Yıllara göre</h2>
+<div class="flow" id="fin-flow"></div>
+<div class="cols" style="margin-top:36px">
+<div><h2>Giderler, kategoriye göre</h2><div id="fin-cg"></div></div>
+<div><h2>Gelirler, kategoriye göre</h2><div id="fin-ck"></div></div>
+</div>
+<h2 style="margin-top:40px">Tüm kayıtlar</h2>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<input id="fin-q" type="search" placeholder="Ara: kategori, açıklama, at adı" aria-label="Kayıtlarda ara" style="font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 260px">
+<select id="fin-cat" aria-label="Kategori" style="font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%"></select>
+<select id="fin-type" aria-label="Tür" style="font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><option value="">Gelir ve gider</option><option value="gider">Sadece gider</option><option value="gelir">Sadece gelir</option></select>
+</div>
+<p class="meta" id="fin-sum" style="margin:0 0 8px"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>Kategori</th><th>Açıklama</th><th class="n">Tutar</th></tr></thead><tbody id="fin-rows"></tbody></table></div>
+<button type="button" id="fin-more" class="morebtn" hidden>Daha fazla göster</button>
+<p class="note">Kaynak: HARA VE TJK hesap dosyası (2021–2026 at hesabı sayfaları). Eksi tutarlar gider, artı tutarlar gelirdir. 2021–2023 sayfasında kümülatif toplam olarak işaretli mutabakat ve sene sonu satırları hesaba katılmamıştır.</p>
+</div>
+</div></div>
+</section>
+
+<!-- KISRAK KADROMUZ -->
+<section class="page" id="p-kisraklar">
+<div class="banner" style="background:#efefe7"><img src="img/kisrak-banner.jpg" alt="Kısrak kadromuz: kısraklarımızın adları ve babaları" width="1600" height="900"></div>
+<div class="band"><div class="wrap">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin:0 0 6px">Kısrak kadromuz</h1>
+<p style="margin:0 0 24px;max-width:46em">Damızlık kısraklarımızın gebelik, sağlık ve bakım bilgileri, pedigrileri, yarış kariyerleri ve yavruları. Her kısrağın bilgi formunu açmak için kartına dokunun.</p>
+<div class="stats" id="mare-stats" style="margin-bottom:20px"></div>
+<div class="years mtop" id="mare-f" role="group" aria-label="Kısrakları süzün"></div>
+<div class="mgrid" id="mares"></div>
+<p class="note" style="margin-top:16px">Gebelik, tartım ve nalbant bilgileri hara kayıtlarından alınmıştır (son tartım 15.11.2026, son nalbant 31.10.2026). Bir kısrağın bilgi formunu açmak için kartına dokunun.</p>
+</div></div>
+</section>
+
+<!-- KISRAK BİLGİ FORMU -->
+<section class="page" id="p-kisrak">
+<div class="band"><div class="wrap">
+<a class="mback" href="#kisraklar">← Kısrak kadromuz</a>
+<div id="mare-det"></div>
+</div></div>
+</section>
+
+<!-- TAYLARIMIZ -->
+<section class="page" id="p-taylar">
+<div class="band"><div class="wrap">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin:0 0 6px">Taylarımız</h1>
+<p style="margin:0 0 24px;max-width:46em">Haramızda doğan taylar. Her tayın doğum, aşım, tartım ve nalbant bilgileri kendi formunda tutulur.</p>
+<h2 style="margin-top:0">2026 doğumlu taylar</h2>
+<div class="stats" id="foal-stats" style="margin-bottom:20px"></div>
+<div class="years mtop" id="foal-f" role="group" aria-label="Tayları süzün"></div>
+<div class="mgrid" id="foals"></div>
+<p class="note" style="margin-top:16px">Doğum ve aşım tarihleri hara kayıtlarından alınmıştır. Bir tayın bilgi formunu açmak için kartına dokunun.</p>
+<h2 style="margin-top:44px">2025 doğumlu taylar (1 yaş)</h2>
+<div class="mgrid" id="yearlings"></div>
+<p class="note" style="margin-top:16px">TJK at kayıtlarında Ali Rıza Çelikoğlu adına kayıtlı 1 yaşındaki taylar, 09.12.2026. Şahsenem 2025 tayı Abdül Işıldak ile yarı yarıya ortaktır.</p>
+</div></div>
+</section>
+
+<!-- TAY BİLGİ FORMU -->
+<section class="page" id="p-tay">
+<div class="band"><div class="wrap">
+<a class="mback" href="#taylar">← Taylarımız</a>
+<div id="foal-det"></div>
+</div></div>
+</section>
+
+<!-- AYGIRLAR -->
+<section class="page" id="p-aygirlar">
+<div class="banner"><img src="img/aygirlar-banner.jpg" alt="Çelikoğlu Ekürisi aygırları: Broome, Deo Volente ve Ten Sovereigns" width="2048" height="768"></div>
+<div class="band"><div class="wrap">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:20px">Damızlık aygırlarımız</h1>
+<div class="stal" id="stallions"></div>
+<p class="note" style="margin-top:16px">Ten Sovereigns ve Broome’un pedigri ve yarış bilgileri Wikipedia’daki at sayfalarından alınmıştır. Aşım ücretleri 2027 sezonu içindir.</p>
+</div></div>
+<div class="band green"><div class="wrap cols">
+<div>
+<h2>2027 aşım sezonu</h2>
+<p style="margin:0">Aygırlarımız İzmit ve Silivri aşım istasyonlarında hizmet veriyor. Müracaatlar sezon boyunca alınır; aşım ücretleri ve koşullar için bizi arayın.</p>
+</div>
+<div>
+<h2>Rezervasyon</h2>
+<ol class="steps">
+<li><span>Kısrağınızın adı ve pedigrisi ile bize ulaşın.</span></li>
+<li><span>Uygun aygır ve tarih için birlikte plan yapalım.</span></li>
+<li><span>Sözleşme imzalanır, aşım günü kesinleşir.</span></li>
+</ol>
+</div>
+</div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div>
+<h3>Çelikoğlu Ekürisi</h3>
+<p>Yarış atı yetiştiriciliği ve sahipliği.</p>
+<p style="margin-top:10px">Telefon: <a href="tel:+905372186761" style="white-space:nowrap">0 (537) 218 67 61</a></p>
+<p>E-posta: <a href="mailto:ali_celikoglu@windowslive.com">ali_celikoglu@windowslive.com</a></p>
+<p>Adres: Topaz Hara, Seymen Köyü Mahallesi, Mondros Caddesi No:180, Silivri / İstanbul</p>
+<p>Konum: <a href="https://maps.apple/p/LM~zEIMiqJH-2-" target="_blank" rel="noopener">Apple Haritalar</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=41.136391,28.132665" target="_blank" rel="noopener">Google Haritalar</a></p>
+</div>
+<div>
+<h3>Sayfalar</h3>
+<p><a href="#hipodrom">Hipodrom</a></p>
+<p><a href="#yetistiricilik">Yetiştiricilik</a></p>
+<p><a href="#hara">Hara</a></p>
+<p><a href="#kisraklar">Kısrak Kadromuz</a></p>
+<p><a href="#taylar">Taylarımız</a></p>
+<p><a href="#aygirlar">Aygırlar</a></p>
+<p><a href="#masraflar">Masraflar ve kazançlar</a></p>
+</div>
+<div>
+<h3>Eküri forması</h3>
+<p style="display:flex;gap:10px;align-items:center"><svg width="44" height="44" aria-hidden="true" style="flex:none"><use href="#silks"/></svg>Kırmızı V göğüs, yeşil kenarlı; siyah yanlar ve kollar; kırmızı-siyah kep</p>
+</div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const tl=n=>n.toLocaleString('tr-TR')+' ₺';
+
+/* ---------- veriler (örnek) ---------- */
+/* Yaklaşan koşular: atlarımızın kesinleşmiş koşuları (d, m: gün ve ay, w: gün adı, hip, race, horse, jockey). Şu an kayıtlı koşu yok. */
+const upcoming=[];
+/* Son sonuçlar: hipodromx at kartları, 09.12.2026 (pos: derece, of: koşan at sayısı, j: jokey) */
+const results=[
+{t:'09.10.2026',horse:'Masterpiece',race:'G1 · İstanbul 2000 m Sentetik',pos:5,of:8,j:'V. Abiş'},
+{t:'13.09.2026',horse:'Masterpiece',race:'KV-8 · İstanbul 2100 m Çim',pos:1,of:6,j:'V. Abiş'},
+{t:'11.09.2026',horse:'Prince Of Darkness',race:'KV-6 · İstanbul 1600 m Çim',pos:2,of:8,j:'G. Kocakaya'},
+{t:'23.08.2026',horse:'Prince Of Darkness',race:'KV-6 · İstanbul 1500 m Sentetik',pos:2,of:8,j:'G. Kocakaya'},
+{t:'16.08.2026',horse:'Masterpiece',race:'KV-9 · İstanbul 1900 m Çim',pos:1,of:8,j:'V. Abiş'},
+{t:'14.08.2026',horse:'Prince Of Darkness',race:'KV-6 · İstanbul 1200 m Çim',pos:9,of:9,j:'H. Çizik'},
+{t:'02.08.2026',horse:'Paradiso Divina',race:'G3 · İstanbul 1200 m Çim',pos:5,of:13,j:'A. Yıldız'},
+{t:'31.07.2026',horse:'Prince Of Darkness',race:'Şartlı 3 · İstanbul 1400 m Çim',pos:1,of:11,j:'H. Çizik'},
+{t:'31.07.2026',horse:'Masterpiece',race:'Handikap 24 · İstanbul 1400 m Çim',pos:2,of:9,j:'A. Yıldız'},
+{t:'31.07.2026',horse:'El Gladiador',race:'Handikap 24 · İstanbul 1400 m Çim',pos:3,of:9,j:'G. Kocakaya'}];
+const owner=[
+{y:2026,h:10,r:54,p:[10,11,13,2,6],prize:18796200},
+{y:2025,h:11,r:83,p:[23,20,7,6,11],prize:36814800},
+{y:2024,h:12,r:89,p:[21,19,18,8,7],prize:14877809},
+{y:2023,h:6,r:76,p:[19,13,16,8,10],prize:4675756},
+{y:2022,h:8,r:43,p:[5,7,7,6,3],prize:981295},
+{y:2021,h:16,r:93,p:[7,6,8,9,10],prize:1178233}];
+/* Antrenmandaki atlar: hipodromx at kartları, 09.12.2026. st: koşu / birincilik */
+const training=[
+{n:'Masterpiece',r:'İngiliz · 5 y. erkek',don:'Doru',sire:'Zarak (FR)',tr:'U. Bilik',st:'31 / 13',url:'https://www.hipodromx.com/popupAtCard.aspx?AtId=62806&AtAdi=Masterpiece'},
+{n:'Prince Of Darkness',r:'İngiliz · 6 y. erkek',don:'Doru',sire:'Brazen Beau (AUS)',tr:'U. Bilik',st:'58 / 12',url:'https://www.hipodromx.com/popupAtCard.aspx?AtId=58685&AtAdi=Prince%20Of%20Darkness'},
+{n:'El Gladiador',r:'İngiliz · 3 y. erkek',don:'Doru',sire:'Kaneko',tr:'U. Bilik',st:'13 / 4',url:'https://www.hipodromx.com/popupAtCard.aspx?AtId=67549&AtAdi=El%20Gladiador'},
+{n:'Paradiso Divina',r:'İngiliz · 2 y. dişi',don:'Kır',sire:'Dark Angel (IRE)',tr:'U. Bilik',st:'3 / 0',url:'https://www.hipodromx.com/popupAtCard.aspx?AtId=71780&AtAdi=Paradiso%20Divina'}];
+const fac=[
+{b:'297 dönüm',p:'Çevrili padok ve otlak alanı'},
+{b:'54 boks',p:'Havalandırmalı ahırlar, tay ve aygır bölümleri'},
+{b:'7 padok',p:'Kısrak-tay ve genç at padokları ayrı'},
+{b:'7/24',p:'Doğum gözetimi ve veteriner desteği'}
+];
+/* Kısraklar: CLAUDE İÇİ KISRAK BİLGİLERİ.xlsx. photo: 'img/kisrak/<id>.jpg' fotoğraflar gelince */
+const mares=[{"n":"Cat Girl","id":"cat-girl","photo":"img/kisrak/cat-girl.jpg","ped":"https://www.pedigreequery.com/cat+girl6","st":"GEBE","cov":"01.05.2026","due":"06.04.2027","wd":"15.11.2026","kg":550,"nal":"31.10.2026","y":2016,"don":"Doru","pd":{"f":"Talip Han (IRE)","m":"Steel Cat","ff":"Oratorio (IRE)","fm":"Idle Rich (USA)","mf":"Mountain Cat (USA)","mm":"Steel Girl","g":["Danehill (USA)","Mahrah (USA)","Sky Classic (CAN)","Idle Affair (USA)","Storm Cat (USA)","Always Mint (USA)","Shining Stell (GB)","Disco Girl"]},"car":{"starts":16,"wins":2,"seconds":4,"thirds":0,"years":"2018–2019","countries":"Türkiye","earnings":"150.780 ₺"},"kids":[{"n":"Innerbloom","y":2024,"s":"Dişi","sire":"Run Away And Hide (USA)","r":"11 koşu · 3-1-2 · 2.838.900 ₺"},
+{"n":"Power Maker","y":2023,"s":"Dişi","sire":"Tu Brutus (CHI)","r":"10 koşu · 2-2-1 · 1.940.400 ₺"},
+{"n":"Playmaker","y":2022,"s":"Erkek","sire":"Tu Brutus (CHI)","r":"25 koşu · 6-6-2 · 4.554.780 ₺"},
+{"n":"Bold Joseph","y":2021,"s":"Erkek","sire":"Myboycharlie (IRE)","r":"16 koşu · 3-2-0 · 1.025.742 ₺"}],"t27":"Tercihsiz"},
+{"n":"Falabala","id":"falabala","photo":"img/kisrak/falabala.jpg","ped":"https://www.pedigreequery.com/falabala","st":"BOŞ","wd":"15.11.2026","kg":636,"nal":"31.10.2026","y":2011,"don":"Doru","org":"GB","pd":{"f":"Nayef (USA)","m":"Plissetskaia (FR)","ff":"Gulch (USA)","fm":"Height Of Fashion (FR)","mf":"Caerleon (USA)","mm":"Soviet Squaw (USA)","g":["Mr.Prospector (USA)","Jameela (USA)","Bustino (GB)","Highclere (GB)","Nijinsky (CAN)","Foreseer (USA)","Nureyev (USA)","Apachee (FR)"]},"car":{"starts":5,"wins":1,"seconds":2,"thirds":0,"years":"2014","countries":"Fransa"},"kids":[{"n":"Goosebumbs","y":2023,"s":"Dişi","sire":"Native Khan (FR)","r":"9 koşu · 2-1-2 · 1.465.200 ₺"},
+{"n":"Masterpiece","y":2021,"s":"Erkek","sire":"Zarak (FR)","r":"31 koşu · 13-8-5 · 12.526.780 ₺"},
+{"n":"Sioux Dream","y":2020,"s":"Erkek","sire":"Sioux Nation","r":"10 koşu · 1-1-0 (Fransa)"},
+{"n":"Ferrari Girl","y":2019,"s":"Dişi","sire":"Dariyan","r":"8 koşu · 0-1-1 (Fransa)"},
+{"n":"Portofino","y":2018,"s":"İğdiş","sire":"Dariyan","r":"10 koşu · 1-1-1 (Fransa)"},
+{"n":"Sfursatt","y":2017,"s":"Erkek","sire":"Anodin","r":"1 birincilik, 3 tabela (İtalya)"}],"t27":"T13"},
+{"n":"Lily Passion","don":"Al","id":"lily-passion","photo":"img/kisrak/lily-passion.jpg","ped":"https://www.pedigreequery.com/lily+passion","st":"GEBE","cov":"22.03.2026","due":"25.02.2027","wd":"15.11.2026","kg":621,"nal":"31.10.2026","y":2013,"org":"GB","pd":{"f":"Sea The Stars (IRE)","m":"Alix Road (FR)","ff":"Cap Cross","fm":"Urban Sea","mf":"Linamix","mm":"Life On The Road","g":["Green Desert","Park Appeal","Miswaki","Allegretta","Mendez","Lunadix","Persian Heights","Arkova"]},"car":{"starts":7,"wins":3,"seconds":0,"thirds":0,"years":"2016","countries":"Fransa","best":"Grand Prix du Nord L. Le Croise-Laroche (Listed) 1. 2016 FR"},"kids":[{"n":"Glistening Nights","y":2021,"s":"Erkek","sire":"Night Of Thunder","r":"10 koşu · 1-3-2 (Fransa)"},
+{"n":"Social Distance","y":2020,"s":"Dişi","sire":"Siyouni","r":"2 koşu · 0-0-0 (Fransa)"},
+{"n":"Love Song","y":2019,"s":"Dişi","sire":"Lope De Vega","r":"10 koşu · 2-1-2 (Fransa)"},
+{"n":"Maid Of Aragon","y":2018,"s":"Dişi","sire":"Invincible Spirit","r":"Koşu kaydı yok"}],"t27":"Tercihsiz"},
+{"n":"Magika","id":"magika","photo":"img/kisrak/magika.jpg","ped":"https://www.pedigreequery.com/magika4","st":"GEBE","cov":"10.05.2026","due":"15.04.2027","wd":"15.11.2026","kg":536,"nal":"31.10.2026","y":2010,"don":"Doru","org":"GB","pd":{"f":"Dubawi (IRE)","m":"Alines Wings (ITY)","ff":"Dubai Millennium (GB)","fm":"Zomaradah (GB)","mf":"In The Wings (GB)","mm":"Ale Ale (USA)","g":["Seeking The Gold (USA)","Colorado Dancer (IRE)","Deploy (GB)","Jawaher (IRE)","Sadler's Wells (USA)","High Hawk (IRE)","Storm Cat (USA)","Associance (USA)"]},"kids":[{"n":"Pyrohan","y":2024,"s":"Erkek","sire":"Authorized (IRE)","r":"9 koşu · 3-0-3 · 8.068.800 ₺ · G2 1., G2 3., G3 3."},
+{"n":"Son Of Light","y":2023,"s":"Erkek","sire":"Kaneko","r":"7 koşu · 0-2-0 · 536.400 ₺"},
+{"n":"Make Me Fly","y":2022,"s":"Dişi","sire":"Myboycharlie (IRE)","r":"20 koşu · 3-5-1 · 3.170.740 ₺ · G3 2., G3 2."},
+{"n":"Prince Of Darkness","y":2020,"s":"Erkek","sire":"Brazen Beau (AUS)","r":"58 koşu · 12-12-11 · 8.645.817 ₺"},
+{"n":"Costa Smeralda","y":2019,"s":"Dişi","sire":"Outstrip","r":"Koşu kaydı yok"},
+{"n":"Roma Bangkok","y":2016,"s":"İğdiş","sire":"Mount Nelson","r":"Koşu kaydı yok"},
+{"n":"İsimsiz","y":2015,"s":"Erkek","sire":"Excelebration"}],"t27":"T3"},
+{"n":"Reine Magique","id":"reine-magique","photo":"img/kisrak/reine-magique.jpg","ped":"https://www.pedigreequery.com/reine+magique","st":"BOŞ","wd":"15.11.2026","kg":548,"nal":"31.10.2026","y":2012,"don":"Al","org":"GB","pd":{"f":"Mount Nelson (GB)","m":"Reading Habit (USA)","ff":"Rock Of Gibraltar (IRE)","fm":"Independence (GB)","mf":"Half A Year (USA)","mm":"Paperback Habit (USA)","g":["Danehill (USA)","Offshore Boom (IRE)","Selkirk (USA)","Yukon Hope (USA)","Riverman (USA)","Six Months Long (USA)","Habitony (IRE)","Ubetido (USA)"]},"car":{"starts":10,"wins":1,"seconds":3,"thirds":1,"years":"2014–2015","countries":"Fransa"},"kids":[{"n":"Arda Jr","y":2024,"s":"Erkek","sire":"Agresivo (USA)","r":"5 koşu · 1-0-2 · 1.513.200 ₺"},
+{"n":"Grace Of God","y":2023,"s":"Dişi","sire":"Torok (IRE)","r":"11 koşu · 6-2-0 · 14.524.800 ₺ · G1 2., G2 1., G2 2., G3 1. …"},
+{"n":"Ribbon And Rainbow","y":2021,"s":"Dişi","sire":"Tu Brutus (CHI)","r":"19 koşu · 1-2-3 · 797.726 ₺"},
+{"n":"El Maestro","y":2020,"s":"Erkek","sire":"Tasleet (GB)","r":"25 koşu · 9-6-3 · 3.082.722 ₺"},
+{"n":"İsimsiz","y":2019,"s":"Erkek","sire":"Profitable"},
+{"n":"Risky Asset","y":2017,"s":"İğdiş","sire":"Iffraaj","r":"9 koşu · 1-0-0 (Fransa)"}],"t27":"T3"},
+{"n":"Vaselina","id":"vaselina","photo":"img/kisrak/vaselina.jpg","ped":"https://www.pedigreequery.com/vaselina2","st":"BOŞ","wd":"15.11.2026","kg":570,"nal":"31.10.2026","y":2008,"don":"Doru","org":"USA","pd":{"f":"Giants Causeway (USA)","m":"Hello Lucky (USA)","ff":"Storm Cat (USA)","fm":"Mariah's Storm (USA)","mf":"Lucky Lionel (USA)","mm":"Mystery Number (USA)","g":["Storm Bird (CAN)","Terlingua (USA)","Rahy (USA)","Immense (USA)","Mt Livermore (USA)","Crafty Nan (USA)","Secret Hello (USA)","Best Number (USA)"]},"car":{"starts":4,"wins":0,"seconds":0,"thirds":0,"years":"2011","countries":"Türkiye","earnings":"1.575 ₺"},"kids":[{"n":"Titaness","y":2024,"s":"Dişi","sire":"Native Khan (FR)","r":"4 koşu · 0-1-2 · 626.100 ₺"},
+{"n":"Blaze Thunder","y":2022,"s":"Erkek","sire":"Kaneko","r":"31 koşu · 7-8-7 · 7.905.120 ₺"},
+{"n":"Caddebostan","y":2021,"s":"Erkek","sire":"Tu Brutus (CHI)","r":"7 koşu · 1-0-1 · 403.995 ₺"},
+{"n":"Castigliano","y":2020,"s":"Erkek","sire":"El Corredor (USA)","r":"18 koşu · 2-3-0 · 760.750 ₺"},
+{"n":"Altın Yağmur","y":2019,"s":"Dişi","sire":"El Corredor (USA)","r":"5 koşu · 1-0-0 · 55.890 ₺"},
+{"n":"Free Bird","y":2017,"s":"Dişi","sire":"Dr Fong (USA)","r":"6 koşu · 0-0-1 · 31.193 ₺"},
+{"n":"Hoppa","y":2015,"s":"Dişi","sire":"Dr Fong (USA)","r":"9 koşu · 0-1-0 · 19.600 ₺"},
+{"n":"Volta","y":2014,"s":"Erkek","sire":"Divine Light (JPN)","r":"43 koşu · 7-7-8 · 658.341 ₺"},
+{"n":"My Billionaire","y":2013,"s":"Erkek","sire":"Victory Gallop (CAN)","r":"85 koşu · 21-19-15 · 2.501.397 ₺ · G3 3., G3 2., A3 2., A3 2. …"}],"t27":"T5"},
+{"n":"Starring Guest","id":"starring-guest","photo":"img/kisrak/starring-guest.jpg","ped":"https://www.pedigreequery.com/starring+guest","st":"BOŞ","wd":"15.11.2026","kg":545,"nal":"31.10.2026","y":2012,"don":"Doru","org":"IRE","pd":{"f":"Teofilo (IRE)","m":"Queen Of Stars (USA)","ff":"Galileo (IRE)","fm":"Speirbhean (USA)","mf":"Green Desert (USA)","mm":"Queen Catherine (GB)","g":["Sadler's Wells (USA)","Urban Sea (USA)","Danehill (USA)","Saviour (USA)","Danzig (USA)","Foreign Courier (USA)","Machiavellian (USA)","Russian Royal (USA)"]},"kids":[{"n":"Appropriate Guest","y":2024,"s":"Dişi","sire":"Torok (IRE)","r":"1 koşu · 0-0-1 · 164.400 ₺"},
+{"n":"Deo Volente","y":2022,"s":"Erkek","sire":"Blue Point (IRE)","r":"15 koşu · 4-9-1 · 13.072.350 ₺ · G3 2., G3 2., G1 2., G3 1. …"},
+{"n":"İsimsiz","y":2021,"s":"Erkek","sire":"Le Havre"},
+{"n":"Lock The Vault","y":2020,"s":"İğdiş","sire":"Cracksman","r":"4 koşu · 0-0-0 (Fransa)"},
+{"n":"Solar Prophet","y":2019,"s":"İğdiş","sire":"Profitable","r":"Koşu kaydı yok"},
+{"n":"Zaffonix Bay","y":2018,"s":"İğdiş","sire":"Zoffany","r":"10 koşu · 2-3-0 (Fransa)"},
+{"n":"İsimsiz","y":2017,"s":"Dişi","sire":"Lope De Vega"}],"t27":"T5"},
+{"n":"Free Bird","id":"free-bird","photo":"img/kisrak/free-bird.jpg","ped":"https://www.pedigreequery.com/free+bird7","st":"BOŞ","wd":"15.11.2026","kg":535,"nal":"31.10.2026","y":2017,"don":"Doru","pd":{"f":"Dr Fong (USA)","m":"Vaselina (USA)","ff":"Kris S (USA)","fm":"Spring Flight (USA)","mf":"Giants Causeway (USA)","mm":"Hello Lucky (USA)","g":["Roberto (USA)","Sharp Queen (USA)","Miswaki (USA)","Coco La Investment (USA)","Storm Cat (USA)","Mariah's Storm (USA)","Lucky Lionel (USA)","Mystery Number (USA)"]},"car":{"starts":6,"wins":0,"seconds":0,"thirds":1,"years":"2020","countries":"Türkiye","earnings":"31.193 ₺"},"kids":[{"n":"My Dream Serap","y":2024,"s":"Dişi","sire":"Tu Brutus (CHI)","r":"7 koşu · 3-3-1 · 3.055.200 ₺"},
+{"n":"Aint Nobody","y":2023,"s":"Dişi","sire":"Torok (IRE)","r":"15 koşu · 3-3-4 · 4.087.800 ₺ · G2 3."}],"t27":"T9"},
+{"n":"Sirius","id":"sirius","ped":"https://www.pedigreequery.com/sirius27","st":"GEBE","cov":"15.05.2026","due":"20.04.2027","y":2017,"don":"Doru","pd":{"f":"Offlee Wild (USA)","m":"Kiwani Bay (GB)","ff":"Wild Again (USA)","fm":"Alvear (USA)","mf":"Nayef (USA)","mm":"Isle Of Spice (USA)","g":["Icecapade (USA)","Raise Me (USA)","Seattle Slew (USA)","Andover Way (USA)","Gulch (USA)","Height Of Fashion (FR)","Diesis (GB)","Gold Treasure (USA)"]},"car":{"starts":9,"wins":1,"seconds":1,"thirds":1,"years":"2019–2021","countries":"Türkiye","earnings":"147.200 ₺"},"kids":[{"n":"Three Of Kind","y":2024,"s":"Dişi","sire":"Torok (IRE)","r":"Koşmadı"},
+{"n":"Çevik Prenses","y":2023,"s":"Dişi","sire":"Tu Brutus (CHI)","r":"14 koşu · 1-2-1 · 811.800 ₺"}],"t27":"Tercihsiz"},
+{"n":"Stenella","id":"stenella","photo":"img/kisrak/stenella.jpg","ped":"https://www.pedigreequery.com/stenella2","st":"GEBE","cov":"24.02.2026","due":"30.01.2027","wd":"15.11.2026","kg":608,"nal":"31.10.2026","y":2018,"don":"Doru","pd":{"f":"Olympic Glory (IRE)","m":"Takaniya (IRE)","ff":"Choisir (AUS)","fm":"Acidanthera (GB)","mf":"Rainbow Quest (USA)","mm":"Takarouna (USA)","g":["Danehill Dancer (IRE)","Great Selection (AUS)","Alzao (USA)","Amaranthus (GB)","Blushing Groom (FR)","I Will Follow (USA)","Green Dancer (USA)","Tarsila (IRE)"]},"car":{"starts":7,"wins":0,"seconds":0,"thirds":0,"years":"2021","countries":"Türkiye","earnings":"0 ₺"},"kids":[{"n":"Gretel","y":2024,"s":"Dişi","sire":"Bodemeister (USA)","r":"4 koşu · 0-2-0 · 626.100 ₺"},
+{"n":"Tiwaz","y":2023,"s":"Erkek","sire":"Approve (IRE)","r":"6 koşu · 1-0-1 · 798.000 ₺"}],"t27":"Tercihsiz"},
+{"n":"Juno","id":"juno","photo":"img/kisrak/juno.jpg","ped":"https://www.pedigreequery.com/juno31","st":"GEBE","cov":"21.04.2026","due":"27.03.2027","wd":"15.11.2026","kg":605,"nal":"31.10.2026","y":2016,"don":"Al","pd":{"f":"Rip Van Winkle (IRE)","m":"Praesepe (GB)","ff":"Galileo (IRE)","fm":"Looking Back (IRE)","mf":"Pivotal (GB)","mm":"Superstar Leo (IRE)","g":["Sadler's Wells (USA)","Urban Sea (USA)","Stravinsky (USA)","Mustique Dream (GB)","Polar Falcon (USA)","Fearless Revival (GB)","College Chapel (GB)","Council Rock (GB)"]},"car":{"starts":47,"wins":9,"seconds":6,"thirds":7,"years":"2018–2022","countries":"Türkiye","earnings":"1.063.196 ₺"},"t27":"Tercihsiz"},
+{"n":"Cookie Monster","id":"cookie-monster","photo":"img/kisrak/cookie-monster.jpg","ped":"https://www.pedigreequery.com/cookie+monster4","st":"GEBE","cov":"10.04.2026","due":"16.03.2027","wd":"15.11.2026","kg":610,"nal":"31.10.2026","y":2021,"don":"Doru","pd":{"f":"Tu Brutus (CHI)","m":"Frima (GB)","ff":"Scat Daddy (USA)","fm":"Bresca (CHI)","mf":"Frankel (GB)","mm":"Kalima (GB)","g":["Johannesburg (USA)","Love Style (USA)","Seeker's Reward (CAN)","Brescia (ARG)","Galileo (IRE)","Kind (IRE)","Kahyasi (IRE)","Kerali (GB)"]},"car":{"unraced":true},"t27":"Tercihsiz"},
+{"n":"Future Of Luck","id":"future-of-luck","photo":"img/kisrak/future-of-luck.jpg","ped":"https://www.pedigreequery.com/future+of+luck","st":"GEBE","cov":"20.05.2026","due":"25.04.2027","wd":"15.11.2026","kg":628,"nal":"31.10.2026","t27":null},
+{"n":"Lokum","id":"lokum","photo":"img/kisrak/lokum.jpg","ped":"https://www.pedigreequery.com/lokum2","st":"GEBE","cov":"15.06.2026","due":"21.05.2027","wd":"15.11.2026","kg":600,"nal":"31.10.2026","y":2018,"don":"Doru","pd":{"f":"Win River Win (USA)","m":"Şeker Ayşe","ff":"Virginia Rapids (USA)","fm":"Thirty Zip (USA)","mf":"Barnato (USA)","mm":"Elma","g":["Riverman (USA)","Virginiana (USA)","Tri Jet (USA)","Saila Way (USA)","El Gran Senor (USA)","Hatton Gardens (IRE)","Tünkut","Yıldızhan 1"]},"car":{"starts":12,"wins":1,"seconds":4,"thirds":1,"years":"2020–2021","countries":"Türkiye","earnings":"197.455 ₺"},"kids":[{"n":"Delicias Turcas","y":2024,"s":"Dişi","sire":"Native Khan (FR)","r":"16 koşu · 1-3-4 · 2.243.400 ₺"},
+{"n":"Elios","y":2023,"s":"Erkek","sire":"Mendip (USA)","r":"2 koşu · 1-0-1 · 798.000 ₺"}],"t27":"Tercihsiz"},
+{"n":"Spaday","don":"Doru","id":"spaday","photo":"img/kisrak/spaday.jpg","ped":"https://www.pedigreequery.com/spaday","st":"BOŞ","wd":"15.11.2026","kg":602,"nal":"31.10.2026","y":2015,"org":"IRE","pd":{"f":"Exceed And Excel (AUS)","m":"Beautifix (GER)","ff":"Danehill","fm":"Patrona","mf":"Bering","mm":"Beautimix","g":["Danzig","Razyana","Lomond","Gladiolus","Arctic Tern","Beaune","Linamix","Raise A Beauty"]},"car":{"starts":10,"wins":3,"seconds":2,"thirds":1,"years":"2017–2018","countries":"Fransa","best":"Prix de Saint-Cyr L. Chantilly (Listed) 2. 2018 FR; Prix Matchem L. Saint-Cloud (Listed) 3. 2018 FR; Qatar Prix du Pin Gr.3 Parislongchamp (G3) 2. 2018 FR; Prix Marchand d'Or L. Maisons-Laffitte (Listed) 1. 2018 FR"},"kids":[{"n":"Cacofonix","y":2022,"s":"Erkek","sire":"Lope De Vega","r":"9 koşu · 3-1-2 (Fransa) · Listed 1., G3 3."}],"t27":"T7"},
+{"n":"Miss Paradis","id":"miss-paradis","photo":"img/kisrak/miss-paradis.jpg","ped":"https://www.pedigreequery.com/miss+paradis","st":"GEBE","cov":"29.04.2026","due":"04.04.2027","wd":"15.11.2026","kg":603,"nal":"31.10.2026","y":2021,"org":"IRE","pd":{"f":"Dubawi (IRE)","ff":"Dubai Millennium (GB)","fm":"Zomaradah (GB)","m":"Miss France (IRE)","mf":"Dansili (GB)","mm":"Miss Tahiti (IRE)","g":["Seeking The Gold","Colorado Dancer","Deploy","Jawaher","Danehill","Hasili","Tirol","Mini Luthe"]},"t27":"Tercihsiz","car":{"unraced":true},"kids":[],"don":"Doru"},
+{"n":"Akai","id":"akai","ped":"https://www.pedigreequery.com/akai3","st":"GEBE","cov":"28.04.2026","due":"03.04.2027","wd":"15.11.2026","kg":530,"nal":"31.10.2026","y":2018,"org":"IRE","pd":{"f":"Dark Angel (IRE)","ff":"Acclamation (GB)","fm":"Midnight Angel","m":"Dulcian (IRE)","mf":"Shamardal (USA)","mm":"Angelic Sounds","g":["Royal Applause","Princess Athena","Machiavellian","Night At Sea","Giant’s Causeway","Helsinki","The Noble Player","Twany Angel"]},"car":{"starts":5,"wins":0,"seconds":0,"thirds":0,"years":"2020–2021","countries":"Fransa"},"kids":[
+{"n":"Dutchman","y":2024,"s":"İğdiş","sire":"Sottsass","r":"3 koşu · 0-0-0 (Fransa)"}],"t27":"Tercihsiz","photo":"img/kisrak/akai.jpg","don":"Kır"},
+{"n":"Moorland","id":"moorland","photo":"img/kisrak/moorland.jpg","ped":"https://www.pedigreequery.com/moorland5","st":"GEBE","cov":"16.05.2026","due":"21.04.2027","wd":"15.11.2026","kg":565,"nal":"31.10.2026","y":2017,"don":"Doru","pd":{"f":"Luxor","m":"Match Point (USA)","ff":"Distant Relative (IRE)","fm":"Keep Shining (USA)","mf":"Toccet (USA)","mm":"Leos Lucky Lady (USA)","g":["Habitat (USA)","Royal Sister (IRE)","Stage Door Johny (USA)","Carolina Moon (USA)","Awesome Again (CAN)","Cozzene's Angel (USA)","Seattle Slew (USA)","Konafa (CAN)"]},"car":{"starts":19,"wins":5,"seconds":6,"thirds":1,"years":"2019–2022","countries":"Türkiye","earnings":"1.658.045 ₺","best":"G3 1. (İst 2200m G3 (06/06/21)); G3 2. (İst 1400m G3 (25/04/21)); G3 2. (İst 1600m G3 (18/11/20)); G3 2. (İst 1600m G3 (23/10/20)); G3 3. (İst 2100m G3 (16/09/20)); G2 1. (İst 1900m G2 (30/08/20)); G1 2. (İst 2100m G1 (02/08/20))"},"t27":"T4"},
+{"n":"Alpine Beauty","id":"alpine-beauty","ped":"https://www.pedigreequery.com/alpine+beauty3","st":"GEBE","cov":"12.05.2026","due":"17.04.2027","wd":"15.11.2026","kg":554,"nal":"31.10.2026","y":2022,"pd":{"f":"Wootton Bassett (GB)","m":"Arosa (IRE)","ff":"Iffraaj","fm":"Balladonia","mf":"Sadler'S Wells","mm":"Sharata","g":["Zafonic","Pastorale","Primo Dominie","Susquehanna Days","Northern Dancer","Fairy Bridge","Darshaan","Shademah"]},"t27":"Tercihsiz","photo":"img/kisrak/alpine-beauty.jpg","car":{"unraced":true},"kids":[],"don":"Doru"},
+{"n":"Miz Vega","id":"miz-vega","ped":"https://www.pedigreequery.com/miz+vega","st":"GEBE","cov":"06.05.2026","due":"11.04.2027","wd":"15.11.2026","kg":611,"nal":"31.10.2026","y":2021,"org":"IRE","pd":{"f":"Lope De Vega (IRE)","ff":"Shamardal (USA)","fm":"Lady Vettori","m":"Mizdirection (USA)","mf":"Mizzen Mast (USA)","mm":"Deceptive","g":["Giant’s Causeway","Helsinki","Vettori","Lady Golconda","Cozzene","Kinema","Clever Trick","Subtle Wave"]},"car":{"starts":8,"wins":2,"seconds":0,"thirds":0,"years":"2023–2024","countries":"Fransa","earnings":"41.800 €"},"t27":"Tercihsiz","photo":"img/kisrak/miz-vega.jpg","kids":[],"don":"Doru"},
+{"n":"One Show Only","id":"one-show-only","photo":"img/kisrak/one-show-only.jpg","ped":"https://www.pedigreequery.com/one+show+only","st":"BOŞ","wd":"15.11.2026","t27":"T1","y":2012,"don":"Doru","org":"USA","pd":{"f":"Distorted Humor (USA)","m":"Showpiece (USA)","ff":"Forty Niner (USA)","fm":"Danzigs Beauty (USA)","mf":"Holy Bull (USA)","mm":"She's A Winner (USA)","g":["Mr.Prospector (USA)","File (USA)","Danzig (USA)","Sweetest Chant (USA)","Great Above (USA)","Sharon Brown (USA)","A.P.Indy (USA)","Get Lucky (USA)"]},"kids":[{"n":"Unchartered","y":2023,"s":"Erkek","sire":"Hakeem (USA)","r":"8 koşu · 2 birincilik · 1.638.000 ₺"},
+{"n":"Poetry In Motion","y":2022,"s":"Erkek","sire":"Catalina Cruiser (USA)","r":"19 koşu · 13-1-2 · 29.903.550 ₺ · G1 1. (10/2026), G2 1. (09/2026), G1 3. (07/2026), G1 1. (05/2026), G1 1. (10/2025)"}]},
+{"n":"Goosebumbs","id":"goosebumbs","photo":"img/kisrak/goosebumbs.jpg","ped":"https://www.pedigreequery.com/goosebumbs","st":"BOŞ","wd":"15.11.2026","kg":534,"nal":"31.10.2026","y":2023,"don":"Doru","pd":{"f":"Native Khan (FR)","m":"Falabala (GB)","ff":"Azamour (IRE)","fm":"Viva Maria (FR)","mf":"Nayef (USA)","mm":"Plissetskaia (FR)","g":["Night Shift (USA)","Asmara (USA)","Kendor (FR)","Tambura (FR)","Gulch (USA)","Height Of Fashion (FR)","Caerleon (USA)","Soviet Squaw (USA)"]},"car":{"starts":9,"wins":2,"seconds":1,"thirds":2,"years":"2025–2026","countries":"Türkiye","earnings":"1.465.200 ₺"},"t27":"Tercihsiz"},
+{"n":"Gouville","id":"gouville","photo":"img/kisrak/gouville.jpg","ped":"https://www.pedigreequery.com/gouville","st":"GEBE","cov":"04.06.2026","due":"10.05.2027","imp":true,"y":2015,"org":"FR","pd":{"f":"Rajsaman (FR)","ff":"Linamix (FR)","fm":"Rose Quartz","m":"Sandsnow (IRE)","mf":"Verglas (IRE)","mm":"Sandbox","g":["Mendez","Lunadix","Lammtarra","Graphite","Highest Honor","Rahaam","Grand Lodge","Seralia"]},"car":{"starts":5,"wins":1,"seconds":0,"thirds":1,"years":"2017–2018","countries":"Fransa"},"kids":[{"n":"İsimsiz","y":2026,"s":"Dişi","sire":"Mishriff (IRE)"},
+{"n":"İsimsiz","y":2025,"s":"Erkek","sire":"Triple Time"},
+{"n":"Autoroute","y":2023,"s":"Dişi","sire":"Gleneagles","r":"10 koşu · 1-2-0 (Fransa)"},
+{"n":"Dioptase","y":2022,"s":"İğdiş","sire":"New Bay","r":"10 koşu · 1-3-2 (Fransa) · Listed 3., Listed 3., G3 2."},
+{"n":"Indiva","y":2021,"s":"Dişi","sire":"Shalaa","r":"Koşu kaydı yok"},
+{"n":"Cherlinde","y":2020,"s":"Dişi","sire":"Le Havre","r":"1 birincilik (Avustralya)"}],"t27":"T11","csire":"Delacroix (IRE)","don":"Kır"},
+{"n":"Scone","id":"scone","photo":"img/kisrak/scone.jpg","ped":"https://www.pedigreequery.com/scone15","st":"GEBE","cov":"27.03.2026","due":"02.03.2027","imp":true,"y":2017,"org":"IRE","pd":{"f":"Dansili (GB)","ff":"Danehill (USA)","fm":"Hasili (IRE)","m":"Blarney Stone (IRE)","mf":"Peintre Célèbre (USA)","mm":"Bastet","g":["Danzig","Razyana","Kahyasi","Kerali","Nureyev","Peinture Bleue","Giant’s Causeway",null]},"car":{"starts":3,"wins":1,"seconds":0,"thirds":1,"years":"2020","countries":"Fransa"},"kids":[{"n":"İsimsiz","y":2025,"s":"Erkek","sire":"Camelot"},
+{"n":"Skywards","y":2024,"s":"Dişi","sire":"Saxon Warrior","r":"4 koşu · 0-0-1 (Fransa)"},
+{"n":"Sagarmatha","y":2023,"s":"Dişi","sire":"Palace Pier","r":"10 koşu · 1-1-3 (Fransa) · Listed 3."},
+{"n":"King Of Eylau","y":2022,"s":"İğdiş","sire":"Wootton Bassett","r":"10 koşu · 2-0-0 (Fransa)"}],"t27":"T11","csire":"Study Of Man (IRE)","don":"Doru"},
+{"n":"Africa","id":"africa","photo":"img/kisrak/africa.jpg","ped":"https://www.pedigreequery.com/africa21","st":"GEBE","cov":"15.03.2026","due":"18.02.2027","imp":true,"y":2015,"org":"FR","pd":{"f":"Dabirsim (FR)","ff":"Hat Trick (JPN)","fm":"Rumored (USA)","m":"Massaye (IRE)","mf":"Monsun (GER)","mm":"Mondsee","g":["Sunday Silence","Tricky Code","Royal Academy","Bright Generation","Konigsstuhl","Mosella","Caerleon","Papermoon"]},"car":{"starts":7,"wins":2,"seconds":2,"thirds":1,"years":"2017–2019","countries":"Fransa, ABD","best":"2. Mizdirection S., Aqueduct (ABD) 2018; 3. Critérium du Béquet, La Teste (Listed) 2017","earnings":"65.102 $"},"kids":[{"n":"Sweet Blues","y":2024,"s":"Dişi","sire":"Space Blues","r":"2 koşu · 0-0-0 (Fransa)"},
+{"n":"Be The Standard","y":2023,"s":"İğdiş","sire":"Galiway","r":"7 koşu · 1-2-1 (Fransa)"},
+{"n":"Desert Rose","y":2022,"s":"Dişi","sire":"Goken","r":"10 koşu · 0-1-1 (Fransa)"},
+{"n":"Gentileschi","y":2021,"s":"Dişi","sire":"Bated Breath","r":"10 koşu · 0-0-1 (Fransa)"}],"t27":"Tercihsiz","csire":"Modern Games (IRE)","don":"Yağız"},
+{"n":"Violet Fonce","id":"violet-fonce","ped":"https://www.pedigreequery.com/violet+fonce","st":"GEBE","cov":"09.04.2026","due":"15.03.2027","imp":true,"y":2022,"org":"GB","pd":{"f":"Hello Youmzain (FR)","m":"Power Of The Moon (IRE)","ff":"Kodiac","fm":"Spasha","mf":"Acclamation","mm":"Amenixa","g":["Danehill","Rafha","Shamardal","Spa","Royal Applause","Princess Athena","Linamix","Amen"]},"car":{"starts":3,"wins":0,"seconds":0,"thirds":0,"years":"2025","countries":"Fransa"},"t27":"Tercihsiz","csire":"Blackbeard (IRE)","don":"Doru"}];
+/* Taylar: 2026 DOĞUMLU TAYLAR tablosu. kg: kilo, wd: tartım tarihi, nal: son nalbant tarihi, nalc: nalbant yorumu, photo: 'img/tay/<id>.jpg' */
+const foals=[
+{"id": "starring-guest-2026", "m": "Starring Guest", "mid": "starring-guest", "my": 2012, "sire": "Ten Sovereigns (IRE)", "cov": "19.02.2025", "d": "19.01.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/starring-guest-2026.jpg"},
+{"id": "stenella-2026", "m": "Stenella", "mid": "stenella", "my": 2017, "sire": "Broome (IRE)", "cov": "09.03.2025", "d": "03.02.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/stenella-2026.jpg"},
+{"id": "lily-passion-2026", "m": "Lily Passion", "mid": "lily-passion", "my": 2012, "sire": "Torok (IRE)", "cov": "25.02.2025", "d": "08.02.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/lily-passion-2026.jpg"},
+{"id": "miz-vega-2026", "m": "Miz Vega", "mid": "miz-vega", "my": 2022, "sire": "Mehmas (IRE)", "cov": "19.03.2025", "d": "10.02.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/miz-vega-2026.jpg"},
+{"id": "vaselina-2026", "m": "Vaselina", "mid": "vaselina", "my": 2008, "sire": "Broome (IRE)", "cov": "08.03.2025", "d": "17.02.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/vaselina-2026.jpg"},
+{"id": "perfect-rose-2026", "m": "Perfect Rose", "mid": null, "my": 2017, "sire": "Ghaiyyath (IRE)", "cov": "19.03.2025", "d": "27.02.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/perfect-rose-2026.jpg"},
+{"id": "falabala-2026", "m": "Falabala", "mid": "falabala", "my": 2011, "sire": "Ten Sovereigns (IRE)", "cov": "03.04.2025", "d": "11.03.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/falabala-2026.jpg"},
+{"id": "sirius-2026", "m": "Sirius", "mid": "sirius", "my": 2017, "sire": "Kaneko", "cov": "16.04.2025", "d": "11.03.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/sirius-2026.jpg"},
+{"id": "lokum-2026", "m": "Lokum", "mid": "lokum", "my": 2018, "sire": "Ten Sovereigns (IRE)", "cov": "04.04.2025", "d": "16.03.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/lokum-2026.jpg"},
+{"id": "juno-2026", "m": "Juno", "mid": "juno", "my": 2016, "sire": "Ten Sovereigns (IRE)", "cov": "13.04.2025", "d": "18.03.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/juno-2026.jpg"},
+{"id": "alpine-beauty-2026", "m": "Alpine Beauty", "mid": "alpine-beauty", "my": 2021, "sire": "Dark Angel (IRE)", "cov": "06.05.2025", "d": "18.03.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/alpine-beauty-2026.jpg"},
+{"id": "future-of-luck-2026", "m": "Future Of Luck", "mid": "future-of-luck", "my": 2021, "sire": "Myboycharlie (IRE)", "cov": "15.04.2025", "d": "18.03.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/future-of-luck-2026.jpg"},
+{"id": "cookie-monster-2026", "m": "Cookie Monster", "mid": "cookie-monster", "my": 2021, "sire": "Myboycharlie (IRE)", "cov": "30.04.2025", "d": "19.03.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/cookie-monster-2026.jpg"},
+{"id": "magika-2026", "m": "Magika", "mid": "magika", "my": 2012, "sire": "Broome (IRE)", "cov": "17.04.2025", "d": "21.03.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/magika-2026.jpg"},
+{"id": "akai-2026", "m": "Akai", "mid": "akai", "my": 2018, "sire": "Ten Sovereigns (IRE)", "cov": "05.05.2025", "d": "02.04.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/akai-2026.jpg"},
+{"id": "free-bird-2026", "m": "Free Bird", "mid": "free-bird", "my": 2017, "sire": "Kaneko", "cov": "21.04.2025", "d": "03.04.2026", "s": "Dişi", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/free-bird-2026.jpg"},
+{"id": "miss-paradis-2026", "m": "Miss Paradis", "mid": "miss-paradis", "my": 2021, "sire": "Ten Sovereigns (IRE)", "cov": "17.05.2025", "d": "07.04.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/miss-paradis-2026.jpg"},
+{"id": "moorland-2026", "m": "Moorland", "mid": "moorland", "my": 2017, "sire": "Ten Sovereigns (IRE)", "cov": "21.05.2025", "d": "21.04.2026", "s": "Erkek", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": "img/tay/moorland-2026.jpg"}
+];
+/* 1 yaşındaki taylar (2025 doğumlu): TJK at sorgulaması, sahip Ali Rıza Çelikoğlu, 09.12.2026. n: TJK'daki adı (isimsizse null), own: ortak sahiplik */
+const yearlings=[
+{"id": "akai-2025", "n": null, "m": "Akai", "mid": "akai", "yr": 2025, "sire": "Hello Youmzain (FR)", "s": "Dişi", "don": "Doru", "own": null, "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null},
+{"id": "gratia-divina", "n": "Gratia Divina", "m": "Miss Paradis", "mid": "miss-paradis", "yr": 2025, "sire": "Intello (GER)", "s": "Dişi", "don": "Doru", "own": null, "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null},
+{"id": "juno-2025", "n": null, "m": "Juno", "mid": "juno", "yr": 2025, "sire": "Luxor", "s": "Erkek", "don": "Doru", "own": null, "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null},
+{"id": "king-in-the-ring", "n": "King In The Ring", "m": "Reine Magique", "mid": "reine-magique", "yr": 2025, "sire": "Broome (IRE)", "s": "Erkek", "don": "Doru", "own": null, "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null},
+{"id": "regina-invicta", "n": "Regina Invicta", "m": "Spaday", "mid": "spaday", "yr": 2025, "sire": "Broome (IRE)", "s": "Dişi", "don": "Al", "own": null, "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null},
+{"id": "royal-rush", "n": "Royal Rush", "m": "Future Of Luck", "mid": "future-of-luck", "yr": 2025, "sire": "Native Khan (FR)", "s": "Dişi", "don": "Doru", "own": null, "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null},
+{"id": "sahsenem-2025", "n": null, "m": "Şahsenem", "mid": null, "yr": 2025, "sire": "Hakeem (USA)", "s": "Erkek", "don": "Doru", "own": "Abdül Işıldak %50, Ali Rıza Çelikoğlu %50", "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null},
+{"id": "wembanyama", "n": "Wembanyama", "m": "Falabala", "mid": "falabala", "yr": 2025, "sire": "Kaneko", "s": "Erkek", "don": "Al", "own": null, "kg": null, "wd": null, "nal": null, "nalc": null, "photo": null}
+];
+/* Kilo geçmişi: kısrak ve tay id → [[tarih, kg], …]. Gro-Trac dışa aktarımları geldikçe yeni tartımlar eklenir; eskiler silinmez. */
+const KILO={
+/* kısraklar */
+"cat-girl":[["15.11.2026", 550]],
+"falabala":[["15.11.2026", 636]],
+"lily-passion":[["15.11.2026", 621]],
+"magika":[["15.11.2026", 536]],
+"reine-magique":[["15.11.2026", 548]],
+"vaselina":[["15.11.2026", 570]],
+"starring-guest":[["15.11.2026", 545]],
+"free-bird":[["15.11.2026", 535]],
+"stenella":[["15.11.2026", 608]],
+"juno":[["15.11.2026", 605]],
+"cookie-monster":[["15.11.2026", 610]],
+"future-of-luck":[["15.11.2026", 628]],
+"lokum":[["15.11.2026", 600]],
+"spaday":[["15.11.2026", 602]],
+"miss-paradis":[["15.11.2026", 603]],
+"akai":[["15.11.2026", 530]],
+"moorland":[["15.11.2026", 565]],
+"alpine-beauty":[["15.11.2026", 554]],
+"miz-vega":[["15.11.2026", 611]],
+"goosebumbs":[["15.11.2026", 534]],
+/* 2026 taylar */
+"starring-guest-2026":[["30.10.2026",266],["30.11.2026",300]],
+"stenella-2026":[["30.10.2026",262],["30.11.2026",296]],
+"lily-passion-2026":[["30.10.2026",245],["30.11.2026",259]],
+"miz-vega-2026":[["30.10.2026",247],["30.11.2026",287]],
+"vaselina-2026":[["30.10.2026",239],["30.11.2026",269]],
+"perfect-rose-2026":[["30.10.2026",239],["30.11.2026",283]],
+"falabala-2026":[["30.10.2026",241],["30.11.2026",271]],
+"sirius-2026":[["30.10.2026",230],["30.11.2026",258]],
+"lokum-2026":[["30.10.2026",255],["30.11.2026",284]],
+"juno-2026":[["30.10.2026",228],["30.11.2026",254]],
+"alpine-beauty-2026":[["30.10.2026",223],["30.11.2026",250]],
+"future-of-luck-2026":[["30.10.2026",245],["30.11.2026",296]],
+"cookie-monster-2026":[["30.10.2026",220],["30.11.2026",249]],
+"magika-2026":[["30.10.2026",206],["30.11.2026",241]],
+"akai-2026":[["30.10.2026",222],["30.11.2026",255]],
+"free-bird-2026":[["30.10.2026",239],["30.11.2026",258]],
+"miss-paradis-2026":[["30.10.2026",209],["30.11.2026",244]],
+"moorland-2026":[["30.10.2026",224],["30.11.2026",265]]
+};
+/* Kurt ilacı geçmişi: kısrak ve tay id → [[tarih, marka], …]. Yeni uygulamalar eklenir; eskiler silinmez. */
+const KURT={
+/* kısraklar */
+"cat-girl":[],
+"falabala":[],
+"lily-passion":[],
+"magika":[],
+"reine-magique":[],
+"vaselina":[],
+"starring-guest":[],
+"free-bird":[],
+"sirius":[],
+"stenella":[],
+"juno":[],
+"cookie-monster":[],
+"future-of-luck":[],
+"lokum":[],
+"spaday":[],
+"miss-paradis":[],
+"akai":[],
+"moorland":[],
+"alpine-beauty":[],
+"miz-vega":[],
+"one-show-only":[],
+"goosebumbs":[],
+"gouville":[],
+"scone":[],
+"africa":[],
+"violet-fonce":[],
+/* 2026 taylar */
+"starring-guest-2026":[],
+"stenella-2026":[],
+"lily-passion-2026":[],
+"miz-vega-2026":[],
+"vaselina-2026":[],
+"perfect-rose-2026":[],
+"falabala-2026":[],
+"sirius-2026":[],
+"lokum-2026":[],
+"juno-2026":[],
+"alpine-beauty-2026":[],
+"future-of-luck-2026":[],
+"cookie-monster-2026":[],
+"magika-2026":[],
+"akai-2026":[],
+"free-bird-2026":[],
+"miss-paradis-2026":[],
+"moorland-2026":[]
+};
+/* Hastalık / sakatlık kayıtları: kısrak ve tay id → [[tarih, hastalık veya sakatlık, tedavi], …]. Yeni kayıtlar eklenir; eskiler silinmez. */
+const SAGLIK={
+/* kısraklar */
+"cat-girl":[],
+"falabala":[],
+"lily-passion":[],
+"magika":[],
+"reine-magique":[],
+"vaselina":[],
+"starring-guest":[],
+"free-bird":[],
+"sirius":[],
+"stenella":[],
+"juno":[],
+"cookie-monster":[],
+"future-of-luck":[],
+"lokum":[],
+"spaday":[],
+"miss-paradis":[],
+"akai":[],
+"moorland":[],
+"alpine-beauty":[],
+"miz-vega":[],
+"one-show-only":[],
+"goosebumbs":[],
+"gouville":[],
+"scone":[],
+"africa":[],
+"violet-fonce":[],
+/* 2026 taylar */
+"starring-guest-2026":[],
+"stenella-2026":[],
+"lily-passion-2026":[],
+"miz-vega-2026":[],
+"vaselina-2026":[],
+"perfect-rose-2026":[],
+"falabala-2026":[],
+"sirius-2026":[],
+"lokum-2026":[],
+"juno-2026":[],
+"alpine-beauty-2026":[],
+"future-of-luck-2026":[],
+"cookie-monster-2026":[],
+"magika-2026":[],
+"akai-2026":[],
+"free-bird-2026":[],
+"miss-paradis-2026":[],
+"moorland-2026":[]
+};
+const P=(f,m,ff,fm,mf,mm,g)=>({f,m,ff,fm,mf,mm,g});
+const stallions=[
+{n:'Ten Sovereigns',org:'IRE',y:2016,don:'Doru',col:'#6b3a1f',station:'İzmit Aşım İstasyonu',fee:1000000,photo:'img/ten-sovereigns.jpg',pos:'30% 50%',apps:0,covers:0,
+ race:'8 koşu · 4 birincilik · £749.219 ikramiye',wins:['July Cup (G1, 2019)','Middle Park Stakes (G1, 2018)','Round Tower Stakes (2018)'],
+ ped:P('No Nay Never (USA)','Seeking Solace (GB)','Scat Daddy','Cat’s Eye Witness','Exceed and Excel (AUS)','Flamelet (USA)',['Johannesburg','Love Style','Elusive Quality','Comical Cat','Danehill (USA)','Patrona (USA)','Theatrical (IRE)','Darling Flame']),
+ src:'https://www.pedigreequery.com/ten+sovereigns2'},
+{n:'Broome',org:'IRE',y:2016,don:'Doru',col:'#5a3019',station:'İzmit Aşım İstasyonu',fee:225000,photo:'img/broome.jpg',pos:'40% 50%',apps:0,covers:0,
+ race:'32 koşu · 9 birincilik · 6 ikincilik · £2.137.500 ikramiye',wins:['Grand Prix de Saint-Cloud (G1, 2021)','Dubai Gold Cup (2023)','Hardwicke Stakes (2022)','Mooresbridge Stakes (2021)','Ballysax Stakes (2019)'],
+ ped:P('Australia (IRE)','Sweepstake (IRE)','Galileo (IRE)','Ouija Board (GB)','Acclamation (GB)','Dust Flicker (GB)',['Sadler’s Wells (USA)','Urban Sea (USA)','Cape Cross (IRE)','Selection Board','Royal Applause','Princess Athena (IRE)','Suave Dancer (USA)','Galaxie Dust (USA)']),
+ src:'https://www.pedigreequery.com/broome4',tn:'https://www.truenicks.com/free-reports/hypothetical-mating/display?stallionReferenceNumber=10140137'},
+{n:'Deo Volente',org:'',y:2022,don:'Doru',col:'#4a3426',station:'Silivri Aşım İstasyonu',fee:120000,photo:'img/deo-volente.jpg',pos:'50% 50%',apps:0,covers:0,
+ race:'15 koşu · 4 birincilik · 9 ikincilik · 13.072.350 ₺ ikramiye',wins:['G3 birinciliği, İstanbul 1600 m (2025)','G3 birinciliği, İstanbul 1200 m (2024)','G1 ikinciliği, İstanbul 1600 m (2025)','G1 ikinciliği, İstanbul 1600 m (2024)','G2 ikinciliği, İstanbul 1400 m (2024)'],
+ ped:P('Blue Point (IRE)','Starring Guest (IRE)','Shamardal (USA)','Scarlett Rose (GB)','Teofilo (IRE)','Queen Of Stars (USA)',['Giant’s Causeway (USA)','Helsinki (GB)','Royal Applause (GB)','Billie Blue (GB)','Galileo (IRE)','Speirbhean (USA)','Green Desert (USA)','Queen Catherine (GB)']),
+ src:'https://www.pedigreequery.com/deo+volente17',tn:'https://www.truenicks.com/free-reports/hypothetical-mating/display?stallionReferenceNumber=11565770'}
+];
+
+/* ---------- sahneler ---------- */
+const sky=id=>`<defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs><rect width="1200" height="460" fill="url(#sk${id})"/>`;
+const hills=`<path d="M0 300Q200 230 420 280T860 260T1200 270V460H0Z" fill="var(--hill)"/><path d="M0 330Q260 290 560 320T1200 310V460H0Z" fill="var(--hill2)"/>`;
+const rail=(y)=>{let p='';for(let x=0;x<=1200;x+=60)p+=`<rect x="${x}" y="${y}" width="5" height="34" fill="#fff"/>`;return `<rect x="0" y="${y}" width="1200" height="6" fill="#fff"/>${p}`};
+const runner=(x,y,s,col,j=true,cls='gallop')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}" style="color:${col}"><use href="#run" width="240" height="160"/>${j?'<use href="#jockey" width="240" height="160"/>':''}</g><ellipse cx="120" cy="150" rx="80" ry="7" fill="#000" opacity=".18"/></g>`;
+const stand=(x,y,s,col,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><ellipse cx="122" cy="150" rx="76" ry="6" fill="#000" opacity=".18"/><use href="#stand" width="240" height="160" style="color:${col}"/></g>`;
+const fence=(y)=>{let p='';for(let x=0;x<=1200;x+=90)p+=`<rect x="${x}" y="${y-8}" width="8" height="58" fill="#7a5233"/>`;return p+`<rect x="0" y="${y}" width="1200" height="6" fill="#8d6240"/><rect x="0" y="${y+22}" width="1200" height="6" fill="#8d6240"/>`};
+const scene=(inner,id)=>`<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${sky(id)}${inner}</svg>`;
+
+const raceScene=id=>scene(`${hills}<rect y="350" width="1200" height="110" fill="var(--turf)"/><path d="M0 395H1200" stroke="var(--turf2)" stroke-width="30" opacity=".5"/>${rail(330)}${runner(330,250,1.3,'#4a2a1c')}${runner(560,268,1.15,'#211c1a')}${runner(800,260,1.2,'#8a4a24')}<rect y="440" width="1200" height="20" fill="#fff" opacity=".9"/>`,id);
+const haraScene=id=>scene(`${hills}<g transform="translate(860 170)"><path d="M0 120 90 50 180 120Z" fill="var(--silk)"/><rect x="12" y="118" width="156" height="110" fill="#f2efe8"/><rect x="66" y="150" width="48" height="78" fill="#7a5233"/><path d="M66 150 114 228M114 150 66 228" stroke="#f2efe8" stroke-width="4"/><path d="M0 120 90 50 180 120" stroke="#8a0e22" stroke-width="5" fill="none"/></g><rect y="360" width="1200" height="100" fill="var(--turf)"/>${fence(330)}${stand(260,250,1.25,'#6b3a1f')}${stand(560,300,.75,'#8a4a24')}<circle cx="1080" cy="80" r="34" fill="#fff4c2" opacity=".85"/>`,id);
+const yetScene=id=>scene(`${hills}<rect y="360" width="1200" height="100" fill="var(--turf)"/>${fence(330)}${stand(520,190,1.7,'#5a3019')}${stand(300,300,.75,'#7a4424')}<circle cx="1060" cy="90" r="40" fill="#fff4c2" opacity=".85"/>`,id);
+const aygScene=id=>scene(`${hills}<rect y="360" width="1200" height="100" fill="var(--turf)"/><ellipse cx="640" cy="400" rx="300" ry="26" fill="var(--turf2)"/>${stand(420,165,2,'#211c1a')}<g transform="translate(980 220)"><rect x="-4" y="0" width="8" height="140" fill="#7a5233"/><path d="M4 6h70l-12 18 12 18H4Z" fill="var(--silk)"/><path d="M4 6l30 36" stroke="var(--trim)" stroke-width="7"/></g>`,id);
+
+if($('h-home'))$('h-home').innerHTML=raceScene('a')+'<div class="cap"><h1>Çelikoğlu Ekürisi</h1><p>Pistten haraya, aygırdan taya: atlarımızın bütün hikâyesi.</p></div>';
+
+
+if($('h-hara'))$('h-hara').innerHTML=haraScene('c')+'<div class="cap"><h1>Hara</h1><p>Atlarımızın doğduğu, büyüdüğü ve dinlendiği yer.</p></div>';
+const mini=(inner,id)=>`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="140" width="400" height="60" fill="var(--turf)"/>${inner}</svg>`;
+
+
+
+
+/* ---------- içerik ---------- */
+const sv=a=>a.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+const pct=(a,b)=>'%'+Math.floor(a/b*100);
+const tot={y:'all',h:null,r:owner.reduce((t,o)=>t+o.r,0),p:[0,1,2,3,4].map(i=>owner.reduce((t,o)=>t+o.p[i],0)),prize:owner.reduce((t,o)=>t+o.prize,0)};
+const showYear=y=>{
+  const o=y==='all'?tot:owner.find(x=>x.y===y);
+  const tb=o.p.reduce((t,v)=>t+v,0);
+  $('hip-stats').innerHTML=sv([[o.r,'koşu'],[o.p[0],'birincilik'],[o.p[1],'ikincilik'],[o.p[2],'üçüncülük'],[pct(o.p[0],o.r),'kazanma oranı'],[pct(tb,o.r),'tabela oranı'],[o.prize.toLocaleString('tr-TR')+' ₺','ikramiye']]);
+  $('hip-stats').lastElementChild.classList.add('wide');
+  document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===String(y))));
+  document.querySelectorAll('#ytab tr').forEach(r=>r.classList.toggle('sel',r.dataset.y===String(y)));
+};
+$('years').innerHTML=`<button type="button" data-y="all">Tüm yıllar</button>`+owner.map(o=>`<button type="button" data-y="${o.y}">${o.y}</button>`).join('');
+const maxP=Math.max(...owner.map(o=>o.prize));
+$('ytab').innerHTML=owner.map(o=>`<tr data-y="${o.y}"><td><b>${o.y}</b></td><td class="n">${o.h}</td><td class="n">${o.r}</td>${o.p.map(v=>`<td class="n">${v}</td>`).join('')}<td class="n">${pct(o.p[0],o.r)}</td><td class="n">${pct(o.p.reduce((t,v)=>t+v,0),o.r)}</td><td><div class="pbar"><i style="width:${(o.prize/maxP*100).toFixed(1)}%"></i><span>${o.prize.toLocaleString('tr-TR')} ₺</span></div></td></tr>`).join('')
+ +`<tr data-y="all" class="tot"><td><b>Toplam</b></td><td class="n">–</td><td class="n">${tot.r}</td>${tot.p.map(v=>`<td class="n">${v}</td>`).join('')}<td class="n">${pct(tot.p[0],tot.r)}</td><td class="n">${pct(tot.p.reduce((t,v)=>t+v,0),tot.r)}</td><td class="n">${tot.prize.toLocaleString('tr-TR')} ₺</td></tr>`;
+$('years').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showYear(b.dataset.y==='all'?'all':+b.dataset.y)});
+$('ytab').addEventListener('click',e=>{const r=e.target.closest('tr');if(r)showYear(r.dataset.y==='all'?'all':+r.dataset.y)});
+showYear(2026);
+const tevfik=[[2021,5,5,[0,0,1,2,1],31453],[2020,17,104,[9,12,9,21,12],1388380],[2019,14,93,[16,12,6,8,13],1044423],[2018,16,72,[2,5,6,10,9],270375],[2017,11,58,[4,7,8,8,3],407600],[2016,8,68,[12,14,10,4,4],666800],[2015,7,31,[0,3,1,0,2],35500],[2014,5,35,[2,4,2,3,2],106530],[2013,5,43,[2,2,2,2,3],88313],[2012,5,28,[0,3,1,3,1],39100],[2011,6,50,[3,3,3,5,3],110475],[2010,8,35,[2,2,1,1,3],52050],[2009,12,70,[5,3,3,5,9],172700],[2008,10,80,[10,5,10,10,10],344550],[2007,14,80,[4,6,4,11,3],138600],[2006,18,136,[9,9,15,16,11],337280],[2005,17,103,[8,9,7,9,6],224950],[2004,9,52,[9,6,3,3,5],296150],[2003,8,74,[9,12,2,6,5],516305],[2002,10,64,[5,5,7,6,5],180446],[2001,11,41,[9,3,3,8,3],198055],[2000,6,46,[11,7,7,4,4],209550],[1999,6,26,[3,6,2,0,2],51210],[1998,4,25,[0,7,3,1,2],24550],[1997,5,38,[9,8,4,1,9],32130],[1996,5,22,[0,4,5,3,4],1182]].map(([y,h,r,p,prize])=>({y,h,r,p,prize}));
+{const mx=Math.max(...tevfik.map(o=>o.prize));const T={r:tevfik.reduce((t,o)=>t+o.r,0),p:[0,1,2,3,4].map(i=>tevfik.reduce((t,o)=>t+o.p[i],0))};const sum=a=>a.reduce((t,v)=>t+v,0);
+$('ttab').innerHTML=tevfik.map(o=>`<tr><td><b>${o.y}</b></td><td class="n">${o.h}</td><td class="n">${o.r}</td>${o.p.map(v=>`<td class="n">${v}</td>`).join('')}<td class="n">${pct(o.p[0],o.r)}</td><td class="n">${pct(sum(o.p),o.r)}</td><td><div class="pbar"><i style="width:${(o.prize/mx*100).toFixed(1)}%"></i><span>${o.prize.toLocaleString('tr-TR')} ₺</span></div></td></tr>`).join('')
++`<tr class="tot"><td><b>Toplam</b></td><td class="n">–</td><td class="n">${T.r}</td>${T.p.map(v=>`<td class="n">${v}</td>`).join('')}<td class="n">${pct(T.p[0],T.r)}</td><td class="n">${pct(sum(T.p),T.r)}</td><td class="n">–</td></tr>`;}
+$('home-stats').innerHTML=sv([[training.length,'antrenmanda at'],[mares.length,'damızlık kısrak'],[stallions.length,'aygır'],[foals.length,'2026 tayı'],[owner[0].p[0],'2026 birinciliği']]);
+$('upcoming').innerHTML=upcoming.length?upcoming.map(r=>`<li><div class="d">${r.d} ${r.m}<small>${r.w}</small></div><div><strong>${r.horse}</strong> <span class="tag">${r.hip}</span><div class="m">${r.race} · Jokey ${r.jockey}</div></div></li>`).join(''):'<li class="empty" style="display:block">Atlarımızın kesinleşmiş yaklaşan koşusu yok.</li>';
+$('results').innerHTML=results.map(r=>`<tr><td style="white-space:nowrap">${r.t}</td><td><b>${r.horse}</b></td><td>${r.race}</td><td class="n" style="white-space:nowrap"><span class="pos ${r.pos===1?'p1':''}">${r.pos}</span><small class="meta"> / ${r.of}</small></td><td>${r.j}</td></tr>`).join('');
+const cycle=[
+['Aşım','Şubat – Haziran','Her kısrak için seçilen aygırla aşım yapılır.'],
+['Gebelik','Yaklaşık 11 ay','Kısrak veteriner kontrolünde, sakin padoklarda bakılır.'],
+['Doğum','Ocak – Mayıs','Doğumlar gece gündüz gözetim altında gerçekleşir.'],
+['Sütten kesme','5–6 aylık','Tay annesinden ayrılır, akranlarıyla padoğa çıkar.'],
+['Taylık','1 yaş','Yuları, el ile yürüme ve ilk alışma çalışmaları.'],
+['İlk koşu','2 yaş','Antrenörüne teslim edilir, hipodrom kariyeri başlar.']];
+$('cycle').innerHTML=cycle.map((c,i)=>`<li><i>${i+1}</i><b>${c[0]}</b><span>${c[1]}</span><p>${c[2]}</p></li>`).join('');
+$('bred').innerHTML=training.map(t=>`<tr><td><b>${t.n}</b></td><td>${t.r}</td><td>${t.sire}</td><td><span class="tag g">Antrenmanda</span></td></tr>`).join('')+foals.map(f=>`<tr><td><b><a href="#tay/${f.id}">${f.m} ${f.d.slice(-4)}</a></b></td><td>İngiliz · tay · ${f.s.toLowerCase()}</td><td>${f.sire}</td><td><span class="tag">Harada</span></td></tr>`).join('')+yearlings.map(f=>`<tr><td><b><a href="#tay/${f.id}">${f.n||f.m+' '+f.yr+' tayı'}</a></b></td><td>İngiliz · 1 y. ${f.s.toLowerCase()}</td><td>${f.sire}</td><td><span class="tag">Taylık</span></td></tr>`).join('');
+$('training').innerHTML=training.map(t=>`<tr><td><b>${t.url?`<a href="${t.url}" target="_blank" rel="noopener" style="color:inherit">${t.n}</a>`:t.n}</b></td><td>${t.r}</td><td>${t.don}</td><td>${t.sire}</td><td>${t.tr}</td><td class="n">${t.st}</td></tr>`).join('');
+$('fac').innerHTML=fac.map(f=>`<div><b>${f.b}</b><p>${f.p}</p></div>`).join('');
+/* ---------- kısraklar ---------- */
+const DAY=864e5,toD=s=>{const [d,m,y]=s.split('.');return new Date(+y,m-1,+d)};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const mst=m=>m.imp?['İthalat aşamasında','']:m.st==='GEBE'?['Gebe','g']:['Boş','r'];
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2).toLocaleUpperCase('tr');
+const mph=(m,big)=>m.photo?`<img src="${m.photo}" alt="${m.n}" loading="lazy">`:`<span class="ini" aria-hidden="true">${ini(m.n)}</span><span class="nop">Fotoğraf yakında</span>`;
+const left=m=>m.due?Math.round((toD(m.due)-today())/DAY):null;
+let mf='all';
+const drawMares=()=>{
+  const l=mares.filter(m=>mf==='all'||(mf==='gebe'?m.st==='GEBE':mf==='bos'?m.st!=='GEBE':m.imp));
+  $('mares').innerHTML=l.map(m=>{const [t,c]=mst(m),d=left(m);return `<a class="mcard" href="#kisrak/${m.id}"><div class="mph">${mph(m)}</div><div class="mb"><h3>${m.n}</h3><div><span class="tag ${c}">${t}</span>${m.imp&&m.st==='GEBE'?' <span class="tag g">Gebe</span>':''}${m.t27&&m.t27!=='Tercihsiz'?` <span class="tag">${m.t27}</span>`:''}</div><div class="mm">${m.due?`Tahmini doğum ${m.due}${d>0?` · ${d} gün kaldı`:''}`:'Gebelik yok'}</div></div></a>`}).join('');
+  document.querySelectorAll('#mare-f button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===mf)));
+};
+{
+  const g=mares.filter(m=>m.st==='GEBE'),nx=g.filter(m=>left(m)>0).sort((a,b)=>toD(a.due)-toD(b.due))[0];
+  $('mare-stats').innerHTML=sv([[mares.length,'damızlık kısrak'],[g.length,'gebe'],[mares.length-g.length,'boş'],[nx?nx.due:'—',nx?`ilk doğum: ${nx.n}`:'beklenen doğum yok']]);
+  const F=[['all','Tümü',mares.length],['gebe','Gebe',g.length],['bos','Boş',mares.length-g.length],['imp','İthalat aşamasında',mares.filter(m=>m.imp).length]];
+  $('mare-f').innerHTML=F.map(([k,t,n])=>`<button type="button" data-f="${k}">${t} (${n})</button>`).join('');
+  $('mare-f').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mf=b.dataset.f;drawMares()}});
+  drawMares();
+}
+const khist=id=>(KILO[id]||[]).slice().sort((a,b)=>toD(a[0])-toD(b[0]));
+const khTable=(id,foal)=>{
+  const L=khist(id);
+  if(!L.length)return '<p class="em" style="margin:0">Henüz tartım kaydı yok. Tartımlar eklendikçe burada tarih sırasıyla listelenecek.</p>';
+  const nf=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:1});
+  const R=L.map((r,i)=>{const p=L[i-1],df=p?r[1]-p[1]:null,dd=p?Math.round((toD(r[0])-toD(p[0]))/DAY):null;
+    return `<tr><td data-l="Tarih">${r[0]}</td><td class="n" data-l="Kilo"><b>${nf(r[1])} kg</b></td><td class="n" data-l="Değişim">${df===null?'—':(df>0?'+':'')+nf(df)+' kg'}</td>${foal?`<td class="n" data-l="Günlük artış">${df===null||!dd?'—':nf(df/dd)+' kg/gün'}</td>`:''}</tr>`}).reverse();
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th class="n">Kilo</th><th class="n">Değişim</th>${foal?'<th class="n">Günlük artış</th>':''}</tr></thead><tbody>${R.join('')}</tbody></table></div><p class="meta" style="margin:8px 0 0">${L.length} tartım kaydı · en yenisi üstte</p>`;
+};
+/* Nalbant geçmişi: çiftlikteki tüm atlara (ithalat aşamasındaki kısraklar hariç) gelen nalbant ziyaretleri. 2026 taylarında yalnızca doğumdan sonraki ziyaretler sayılır. Formlarda son ziyaret ve yorumu görünür; geçmiş, kapalı açılır bölümde tarihe dokununca yorumuyla açılır.
+   Yorumlar NALC'ye eklenir: id → {"tarih":"yorum"}; NALC'de kaydı olan atta yalnızca yorumlu tarihler tutulur. Yeni ziyaretler NALBANT'a eklenir; eskiler silinmez. */
+const NALBANT=['31.10.2026','10.09.2026','04.08.2026','20.06.2026','25.05.2026','25.04.2026','18.03.2026','17.01.2026']; /* güncelden eskiye */
+const NALC={
+/* 2026 tayları nalbant notları (10.12.2026). 23.05.2026 notları 25.05.2026, 02.08.2026 notları 04.08.2026 ziyaretine eklendi. */
+"miss-paradis-2026":{"31.10.2026": "Normal.", "10.09.2026": "Normal.", "04.08.2026": "Önlerin özellikle ön solu güzel gelişim gösterdi. Hafif ökçesinden de törpülendi.", "20.06.2026": "Ön sol çok hafif dıştan törpülendi. Tayın genel durumu iyi.", "25.05.2026": "Normal."},
+"moorland-2026":{"31.10.2026": "Ön solu içten törpülendi. Arka sağı içten törpülendi. Genel olarak iyi, düzgün tay.", "10.09.2026": "Ön solu içten törpülendi. Arka sağı içten törpülendi. Genel olarak iyi, düzgün tay.", "04.08.2026": "Özellikle ön sağın ve arka sağın içinden törpülendi. Ön solda önlem amaçlı içten törpülendi. Dikkat!", "20.06.2026": "Özellikle ön sağı doğumsal düzden dışa dönük. Örnek, dik ve hayali hat açısından hızlı ilerleme, iyileşme olmuş. Önümüzdeki aylar tırnakların içe dönmemesi için takip edilecek. Bacaklı, güzel tay.", "25.05.2026": "Önlerin ikisinde içten çok hafif törpülendi. Arka sağ içe çevirmiyor, içten törpülendi. Önlerde dikkat! İçe meyilli."},
+"free-bird-2026":{"31.10.2026": "Düzgün, iyi tay.", "10.09.2026": "Ön sağı dıştan, arka sağı içten törpülendi.", "04.08.2026": "Tay güzel gelişim göstermiş. (Geçen ayki nota oku.)", "20.06.2026": "Ön sağ ve arka sağa dikkat! İçe dönme ihtimali, kontrol dikkat.", "25.05.2026": "Ön sağı ve arka sağı çok hafif dıştan törpülendi."},
+"alpine-beauty-2026":{"31.10.2026": "Normal. Düzgün, iyi tay.", "10.09.2026": "Normal.", "04.08.2026": "Normal.", "20.06.2026": "Normal.", "25.05.2026": "Arkaların basışları normale dönmeye başlamış. Ön solu içten törpülendi."},
+"perfect-rose-2026":{"31.10.2026": "Önler normal. Arkaları arka sağı dıştan törpülendi. Güzel tay.", "10.09.2026": "Normal. Düzgün.", "04.08.2026": "Normal. Düzgün.", "20.06.2026": "Normal.", "25.05.2026": "Normal."},
+"sirius-2026":{"31.10.2026": "Ön solu içten törpülendi. Çok şiddetli sorunlu bir dönüklük yok. Yapıldıktan sonra iyi durumda. Güzel tay olacak.", "10.09.2026": "Normal.", "04.08.2026": "Normal. Çok güzel tay.", "20.06.2026": "Normal.", "25.04.2026": "Ön sağı hafif dış."},
+"future-of-luck-2026":{"31.10.2026": "Normal. Düzgün, bacaklı, yapılı iyi tay.", "10.09.2026": "Normal. Düzgün tay.", "04.08.2026": "Normal. Düzgün.", "20.06.2026": "Normal.", "25.05.2026": "Normal."},
+"cookie-monster-2026":{"31.10.2026": "Ön sağı dışa dönük. Gelişim var. Sabır + zaman. Gösteri devam.", "10.09.2026": "Ön sağı fakat 2’den dışa dönük. Arka solunda içten törpülendi. Ara törpüye devam edilecek.", "04.08.2026": "Ön sağı çok hızlı gelişim, düzelme göstermese de yine de sabırla törpülenmeye devam etmekte fayda. Takip! Arka solunda içten törpülendi.", "20.06.2026": "Ön sağı fetlocktan dışa dönüklüğünden topuk eklenmiş, içe yatırıyor.", "25.05.2026": "Ön sağı düze biraz daha kuvvetlenmiş. Fetlocktan dışa dönüklüğü geçen sefere göre daha iyi. Takibe devam."},
+"magika-2026":{"31.10.2026": "Ön sağı içten törpülendi. Çok kötü büyük sorun yok. Arka sağı dıştan törpülendi. İç açısında geriye çekildi. Takip.", "10.09.2026": "Ön sağı içten, arka sağı dıştan, arka solu dıştan törpülendi.", "04.08.2026": "Ön sağı moletten içe zorluyor. Şu an topuk sonrası iyi. Arka solu içten törpülendi. İyi görünmüyor. Arka sağı da hafif dıştan törpülendi. Takip edilecek!!!", "20.06.2026": "Arka solu içten, arka sağı dıştan, ön sağı içten törpülendi. Yapıldıktan sonra önleri normal. Arkaları takibe devam edilecek.", "25.05.2026": "Arka sol moletten hafif içten törpülendi. Önleri içten törpülendi. Takip."},
+"juno-2026":{"31.10.2026": "Normal. Güzel tay.", "10.09.2026": "Normal.", "04.08.2026": "Normal.", "20.06.2026": "Ön sağı çok hafif dıştan törpülendi. Normal. Sıkıntı yok.", "25.05.2026": "Normal.", "25.04.2026": "Normal. Sert tay."},
+"falabala-2026":{"31.10.2026": "Kalın, yapılı, iri tay. Önleri hafif savurarak açık atıyor. Kötü değil. Arkaları da sağı normal, solu hafif dıştan törpülendi.", "10.09.2026": "Normal.", "04.08.2026": "Normal.", "20.06.2026": "Normal. Arkaları beyaz tırnak çatlak. Gelişimini tamamlayana kadar süreç devam eder.", "25.05.2026": "Normal. Çok kuvvetli tay.", "25.04.2026": "Normal. İyi tay."},
+"akai-2026":{"31.10.2026": "Normal.", "10.09.2026": "Ön sağı hafif dıştan törpülendi.", "04.08.2026": "Normal.", "20.06.2026": "Normal.", "25.05.2026": "Normal.", "25.04.2026": "02.04.2026 doğumlu, düzelmesi için ara törpü de yapılacak."},
+"starring-guest-2026":{"31.10.2026": "Önleri normal. Arkaları beyaz tırnak. Çatlak ve kırılmalar oluyor.", "10.09.2026": "Normal. Arkaları beyaz tırnak, çatlak ve kırılmalar oluyor.", "04.08.2026": "Normal. Arkalar beyaz çatlak kırılmalar daha iyi.", "20.06.2026": "Normal. Arkaları geçen aya göre daha sağlam. Kesmek yapısına sahip, taş çamuru, tahribatı iyi.", "25.05.2026": "Normal. Arka sağın sonundaki uzamda taş çamur girmeye bağlı kırılma açılması.", "25.04.2026": "Tırnaklar aşırı uzamış. Genel sağlıklı, iyi tay."},
+"stenella-2026":{"31.10.2026": "Normal. Farklı tay, düzgün.", "10.09.2026": "Normal. Çok güzel, maşallah.", "04.08.2026": "Normal. Çok güzel, maşallah.", "20.06.2026": "Normal.", "25.05.2026": "Normal.", "25.04.2026": "Normal. İyi tay."},
+"miz-vega-2026":{"31.10.2026": "Normal. Güzel, iyi tay. Tırnakları oturmaya başladı. Sünbüller kısaldı.", "10.09.2026": "Normal. Güzel tay.", "04.08.2026": "Normal. Güzel tay.", "20.06.2026": "Normal.", "25.05.2026": "Normal.", "25.04.2026": "Normal."},
+"lily-passion-2026":{"31.10.2026": "Normal. Arka sağ dışa dönük.", "10.09.2026": "Düzgün, güzel tay. Önleri normal. Arka sağı çok az dıştan törpülendi.", "04.08.2026": "Düzgün güzel tay. Önleri normal. Arka sağı çok az dıştan törpülendi.", "20.06.2026": "Normal.", "25.05.2026": "Normal.", "25.04.2026": "Normal."},
+"vaselina-2026":{"31.10.2026": "Önleri normal. Arka sağının dışa basışı da büyük oranda düzelmiş.", "10.09.2026": "Normal. Arka sağı dıştan törpülendi.", "04.08.2026": "Arka solu önceki aylara göre çok iyi. Önleri normal.", "20.06.2026": "Normal. Tayın topuğu normal.", "25.05.2026": "Arka sol moletten iç basıyor. İçten törpülendi. Takibe devam.", "25.04.2026": "Arka sol iç (molet). Ara törpü için gelecek tay."},
+"lokum-2026":{"31.10.2026": "Önleri normal. Düzgün. Arka sağı dıştan törpülendi.", "10.09.2026": "Normal.", "04.08.2026": "Normal. Güzel tay.", "20.06.2026": "Normal. Arka moletten düzgün.", "25.05.2026": "Arka solun iç basışı düzelmiş. Ön sağını içten çok az da olsa törpüsünü yaptım. Güzel tay.", "25.04.2026": "Arka sol bilekten hafif iç. İçten törpülendi."}
+};
+/* Yalnızca haradaki kısraklar ve taylar. Sahadaki (antrenmandaki) atların nalbant tarihleri farklıdır, bu kayda girmez. */
+const onFarm=id=>{const m=mares.find(x=>x.id===id);if(m)return !m.imp;return foals.some(x=>x.id===id)||yearlings.some(x=>x.id===id)};
+const nal=id=>!onFarm(id)?[]:NALC[id]&&Object.keys(NALC[id]).length?Object.keys(NALC[id]).sort((a,b)=>toD(a)-toD(b)).map(t=>[t,NALC[id][t]]):NALBANT.filter(t=>{const f=foals.find(x=>x.id===id);return !(f&&f.d)||toD(t)>toD(f.d)}).slice().sort((a,b)=>toD(a)-toD(b)).map(t=>[t,(NALC[id]||{})[t]||null]);
+const nalLast=id=>{const L=nal(id);return L.length?L[L.length-1]:null};
+const nalTable=id=>{
+  const L=nal(id);
+  if(!L.length)return '';
+  const R=L.map((r,i)=>{const p=L[i-1],dd=p?Math.round((toD(r[0])-toD(p[0]))/DAY):null;return `<details class="nalv"><summary><b>${r[0]}</b><span class="meta">${dd===null?'—':dd+' gün'}</span></summary><p>${r[1]??'<span class="em">Yorum bekleniyor</span>'}</p></details>`}).reverse();
+  const old=R.slice(1);
+  return `<section><h2>Nalbant geçmişi</h2><p class="meta" style="margin:0 0 8px">Yorumu okumak için tarihe dokunun.</p>${R[0]}${old.length?`<details class="nalh"><summary><span>Önceki ziyaretler</span><span class="meta">${old.length} ziyaret</span></summary>${old.join('')}</details>`:''}</section>`;
+};
+const kurt=id=>(KURT[id]||[]).slice().sort((a,b)=>toD(a[0])-toD(b[0]));
+const kurtLast=id=>{const L=kurt(id);return L.length?`${L[L.length-1][1]} <span class="em">(${L[L.length-1][0]})</span>`:null};
+const kurtTable=id=>{
+  const L=kurt(id);
+  if(!L.length)return '<p class="em" style="margin:0">Henüz kurt ilacı kaydı yok. Uygulamalar eklendikçe burada tarih sırasıyla listelenecek.</p>';
+  const R=L.map((r,i)=>{const p=L[i-1],dd=p?Math.round((toD(r[0])-toD(p[0]))/DAY):null;return `<tr><td data-l="Tarih">${r[0]}</td><td data-l="Marka"><b>${r[1]}</b></td><td class="n" data-l="Önceki uygulamadan">${dd===null?'—':dd+' gün'}</td></tr>`}).reverse();
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>Marka</th><th class="n">Önceki uygulamadan</th></tr></thead><tbody>${R.join('')}</tbody></table></div><p class="meta" style="margin:8px 0 0">${L.length} uygulama · en yenisi üstte</p>`;
+};
+const sag=id=>(SAGLIK[id]||[]).slice().sort((a,b)=>toD(a[0])-toD(b[0]));
+const sagLast=id=>{const L=sag(id);return L.length?`${L[L.length-1][1]} <span class="em">(${L[L.length-1][0]})</span>`:null};
+const sagTable=id=>{
+  const L=sag(id);
+  if(!L.length)return '<p class="em" style="margin:0">Kayıtlı hastalık veya sakatlık yok.</p>';
+  const R=L.map(r=>`<tr><td data-l="Tarih">${r[0]}</td><td data-l="Hastalık / sakatlık"><b>${r[1]}</b></td><td data-l="Tedavi">${r[2]||'<span class="em">Girilmedi</span>'}</td></tr>`).reverse();
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>Hastalık / sakatlık</th><th>Tedavi</th></tr></thead><tbody>${R.join('')}</tbody></table></div><p class="meta" style="margin:8px 0 0">${L.length} kayıt · en yenisi üstte</p>`;
+};
+const klast=id=>{const L=khist(id);return L.length?L[L.length-1]:null};
+const row=(k,v)=>`<dt>${k}</dt><dd>${v??'<span class="em">Bilgi girilmedi</span>'}</dd>`;
+const drawMare=id=>{
+  const m=mares.find(x=>x.id===id);
+  if(!m){$('mare-det').innerHTML='<p class="empty">Bu kısrak bulunamadı.</p>';return}
+  document.title=m.n+' · Çelikoğlu Ekürisi';
+  const [t,c]=mst(m),d=left(m);
+  let gest='';
+  if(m.st==='GEBE'&&m.cov&&m.due){const tot=(toD(m.due)-toD(m.cov))/DAY,done=Math.min(tot,Math.max(0,(today()-toD(m.cov))/DAY));gest=`<div class="gbar" role="img" aria-label="Gebeliğin yüzde ${Math.round(done/tot*100)} tamamlandı"><i style="width:${(done/tot*100).toFixed(1)}%"></i></div><p class="meta" style="margin:6px 0 0">${Math.round(done)}. gün · ${d>0?d+' gün kaldı':'doğum zamanı geldi'}</p>`}
+  $('mare-det').innerHTML=`<h1 style="font-size:clamp(36px,4.5vw,52px);margin:0 0 6px">${m.n}</h1>
+<p style="margin:0 0 24px"><span class="tag ${c}">${t}</span>${m.imp&&m.st==='GEBE'?' <span class="tag g">Gebe</span>':''}${m.t27&&m.t27!=='Tercihsiz'?` <span class="tag">${m.t27}</span>`:''}</p>
+<div class="mdet"><div><div class="mph">${mph(m,1)}</div></div>
+<div class="mform">
+<section><h2>Kimlik</h2><dl>${row('Adı',m.n+(m.org?` <span class="em">(${m.org})</span>`:''))}${row('Doğum yılı',m.y?`${m.y} <span class="em">(${new Date().getFullYear()-m.y} yaşında)</span>`:null)}${row('Don',m.don)}${row('Baba',m.pd?.f)}${row('Anne',m.pd?.m)}${row('2027 tercihi',m.t27)}${m.imp?row('Durum','İthalat aşamasında'):''}</dl></section>
+<section><h2>Pedigri</h2>${m.pd?tree({...m.pd,g:(m.pd.g||[]).concat(Array(8).fill(null)).slice(0,8)}).replace(/>(null|undefined)</g,'>—<'):'<p class="em" style="margin:0">Pedigri bilgisi eklenecek.</p>'}</section>
+<section><h2>Yarış kariyeri</h2>${m.car?(m.car.unraced?'<p style="margin:0">Yarışmadı.</p>':`<div class="stats fin3" style="margin-bottom:12px">${sv([[m.car.starts??'—','koşu'],[m.car.wins??'—','birincilik'],[`${m.car.seconds??'—'} / ${m.car.thirds??'—'}`,'ikincilik / üçüncülük']])}</div><dl>${m.car.years?row('Yarıştığı yıllar',m.car.years):''}${m.car.countries?row('Ülke',m.car.countries):''}${m.car.earnings?row('Kazanç',m.car.earnings):''}${m.car.best?row('En iyi dereceleri',m.car.best):''}</dl>`):'<p class="em" style="margin:0">Yarış kaydı bulunamadı.</p>'}</section>
+<section><h2>Gebelik</h2><dl>${row('Gebelik durumu',m.st==='GEBE'?'Gebe':'Boş')}${m.st==='GEBE'?(m.csire?row('Aşım aygırı',m.csire):'')+row('Aşım tarihi',m.cov)+row('Tahmini doğum',m.due):''}</dl>${gest}</section>
+<section><h2>Sağlık ve bakım</h2><dl>${(()=>{const l=klast(m.id)||(m.kg?[m.wd,m.kg]:null);return row('Son kilo',l?l[1]+' kg':m.imp?'<span class="em">İthalat aşamasında</span>':'<span class="em">Tartım yok</span>')+(l?row('Son tartım tarihi',l[0]):'')})()}${(()=>{const l=nalLast(m.id);return row('Son nalbant',l?l[0]:m.nal)+(l?row('Nalbant yorumu',l[1]||'<span class="em">Yorum bekleniyor</span>'):'')})()}${row('Son kurt ilacı',kurtLast(m.id)||m.par)}${row('Son hastalık / sakatlık',sagLast(m.id)||m.tr)}</dl></section>
+<section><h2>Kilo geçmişi</h2>${khTable(m.id)}</section>
+${nalTable(m.id)}
+<section><h2>Kurt ilacı geçmişi</h2>${kurtTable(m.id)}</section>
+<section><h2>Hastalık, sakatlık ve tedavi</h2>${sagTable(m.id)}</section>
+<section><h2>Yavruları</h2>${(m.kids&&m.kids.length)||foals.concat(yearlings).some(f=>f.mid===m.id)?`<div class="scroll"><table class="stack"><thead><tr><th>Adı</th><th class="n">Doğum</th><th>Cinsiyet</th><th>Baba</th><th>Yarış</th></tr></thead><tbody>${foals.filter(f=>f.mid===m.id).map(f=>`<tr><td><b><a href="#tay/${f.id}">${fname(f)}</a></b></td><td class="n">${f.d.slice(-4)}</td><td>${f.s}</td><td>${f.sire}</td><td>Harada</td></tr>`).join('')}${yearlings.filter(f=>f.mid===m.id).map(f=>`<tr><td><b><a href="#tay/${f.id}">${fname(f)}</a></b></td><td class="n">${f.yr}</td><td>${f.s}</td><td>${f.sire}</td><td>Henüz koşmadı</td></tr>`).join('')}${(m.kids||[]).map(k=>`<tr><td><b>${k.n}</b></td><td class="n">${k.y||''}</td><td>${k.s||''}</td><td>${k.sire||''}</td><td>${k.r||''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="em" style="margin:0">Kayıtlı yavrusu bulunamadı.</p>'}</section>
+</div></div>`;
+};
+
+/* ---------- Yetiştirici istatistikleri (hipodromx, 09.12.2026): [yıl, at, koşu, 1., 2., 3., 4., ikramiye TL] ---------- */
+{
+  const AR=[[2026, 31, 247, 35, 31, 43, 18, 53792100], [2025, 28, 243, 38, 40, 26, 29, 51731100], [2024, 20, 198, 21, 26, 30, 32, 15092888], [2023, 8, 53, 5, 9, 11, 5, 1352256]];
+  const TC=[[2026, 5, 20, 5, 5, 2, 1, 7892100], [2025, 9, 85, 16, 11, 10, 9, 18569400], [2024, 15, 151, 31, 18, 26, 15, 15171346], [2023, 22, 258, 40, 32, 34, 27, 9524616], [2022, 32, 327, 26, 36, 45, 39, 4751760], [2021, 41, 327, 32, 32, 34, 42, 4080056], [2020, 32, 257, 29, 36, 25, 34, 3523281], [2019, 25, 183, 30, 25, 19, 19, 2374350], [2018, 24, 179, 17, 21, 22, 23, 1543225], [2017, 20, 152, 18, 21, 15, 19, 1034375], [2016, 13, 146, 27, 27, 24, 11, 1424150], [2015, 11, 93, 5, 11, 11, 10, 430338], [2014, 5, 65, 12, 10, 6, 6, 438405], [2013, 6, 61, 6, 7, 3, 4, 212213], [2012, 5, 31, 0, 4, 2, 3, 51500], [2011, 2, 25, 3, 3, 3, 2, 106050], [2010, 7, 32, 1, 2, 4, 4, 63950], [2009, 11, 88, 5, 4, 4, 7, 186025], [2008, 12, 119, 12, 9, 14, 14, 419550], [2007, 14, 83, 4, 6, 4, 11, 138600], [2006, 14, 105, 7, 8, 8, 13, 211710], [2005, 10, 40, 2, 4, 2, 3, 50610], [2004, 5, 15, 4, 0, 2, 1, 116600], [2003, 3, 28, 7, 5, 2, 2, 223850], [2002, 4, 21, 1, 4, 3, 3, 73796], [2001, 6, 22, 6, 2, 2, 2, 146315], [2000, 2, 16, 4, 4, 2, 3, 72750], [1999, 4, 14, 1, 2, 0, 0, 9470], [1998, 3, 15, 0, 5, 1, 0, 11430], [1997, 2, 18, 4, 5, 2, 0, 18530], [1996, 3, 10, 0, 0, 2, 0, 170], [1995, 1, 3, 0, 0, 0, 0, 0], [1994, 1, 1, 0, 0, 0, 0, 0]];
+  const nf=n=>n.toLocaleString('tr-TR'),pc=(a,b)=>b?'%'+(a/b*100).toLocaleString('tr-TR',{maximumFractionDigits:1}):'—';
+  const sum=(L,i)=>L.reduce((a,r)=>a+r[i],0);
+  const mn=n=>n>=1e6?(n/1e6).toLocaleString('tr-TR',{maximumFractionDigits:1})+' mn ₺':nf(n)+' ₺';
+  let ay='all';
+  const drawAR=()=>{
+    const L=ay==='all'?AR:AR.filter(r=>String(r[0])===ay);
+    const k=sum(L,2),w=sum(L,3);
+    $('ar-stats').innerHTML=sv([[ay==='all'?AR.length+' yıl':nf(L[0][1]),ay==='all'?'koşan yıl':'koşan at'],[nf(k),'koşu'],[nf(w),'birincilik'],[nf(sum(L,4))+' / '+nf(sum(L,5)),'ikincilik / üçüncülük'],[pc(w,k),'kazanma oranı'],[mn(sum(L,7)),'ikramiye']]);
+    $('ar-t').innerHTML=AR.map(r=>`<tr${String(r[0])===ay?' style="font-weight:700"':''}><td data-l="Yıl">${r[0]}</td><td class="n" data-l="At">${r[1]}</td><td class="n" data-l="Koşu">${r[2]}</td><td class="n" data-l="1.">${r[3]}</td><td class="n" data-l="2.">${r[4]}</td><td class="n" data-l="3.">${r[5]}</td><td class="n" data-l="İkramiye">${nf(r[7])} ₺</td></tr>`).join('')+`<tr style="border-top:2px solid var(--ink)"><td data-l="Yıl"><b>Toplam</b></td><td class="n" data-l="At">—</td><td class="n" data-l="Koşu"><b>${nf(sum(AR,2))}</b></td><td class="n" data-l="1."><b>${nf(sum(AR,3))}</b></td><td class="n" data-l="2."><b>${nf(sum(AR,4))}</b></td><td class="n" data-l="3."><b>${nf(sum(AR,5))}</b></td><td class="n" data-l="İkramiye"><b>${nf(sum(AR,7))} ₺</b></td></tr>`;
+    document.querySelectorAll('#ar-y button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===ay)));
+  };
+  $('ar-y').innerHTML=[['all','Tüm yıllar']].concat(AR.map(r=>[String(r[0]),String(r[0])])).map(([k,t])=>`<button type="button" data-y="${k}">${t}</button>`).join('');
+  $('ar-y').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ay=b.dataset.y;drawAR()}});
+  drawAR();
+  const k=sum(TC,2),w=sum(TC,3),bw=TC.reduce((a,r)=>r[3]>a[3]?r:a),ba=TC.reduce((a,r)=>r[1]>a[1]?r:a);
+  $('tc-stats').innerHTML=sv([[TC.length+' yıl','koşan yıl'],[nf(k),'koşu'],[nf(w),'birincilik'],[nf(sum(TC,4))+' / '+nf(sum(TC,5)),'ikincilik / üçüncülük'],[pc(w,k),'kazanma oranı'],[mn(sum(TC,7)),'ikramiye']]);
+  $('tc-note').textContent=`En çok birincilik ${bw[0]} sezonunda geldi (${bw[3]}); en çok atla koşulan sezon ${ba[0]} (${ba[1]} at). Tevfik Çelikoğlu’nun yetiştirdiği atlar bugün de koşmaya devam ediyor.`;
+}
+/* ---------- Taylarımız ---------- */
+const fname=f=>f.n||(f.yr?`${f.m} ${f.yr} tayı`:`${f.m} ${f.d.slice(-4)}`);
+const fage=f=>{if(!f.d)return f.yr?(today().getFullYear()-f.yr)+' yaş':'—';const d=Math.round((today()-toD(f.d))/DAY);return d<0?'—':d<60?d+' günlük':Math.floor(d/30.44)+' aylık'};
+const fph=f=>f.photo?`<img src="${f.photo}" alt="${fname(f)}" loading="lazy">`:`<span class="ini" aria-hidden="true">${ini(f.n||f.m)}</span><span class="nop">Fotoğraf yakında</span>`;
+const stag=f=>`<span class="tag ${f.s==='Dişi'?'r':'g'}">${f.s}</span>`;
+let ff='all';
+const drawFoals=()=>{
+  const l=foals.filter(f=>ff==='all'||f.s===ff||f.sire===ff);
+  $('foals').innerHTML=l.map(f=>`<a class="mcard" href="#tay/${f.id}"><div class="mph">${fph(f)}</div><div class="mb"><h3>${fname(f)}</h3><div>${stag(f)}</div><div class="mm">${f.sire} × ${f.m}</div><div class="mm">Doğum ${f.d} · ${fage(f)}</div></div></a>`).join('');
+  document.querySelectorAll('#foal-f button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===ff)));
+};
+{
+  const di=foals.filter(f=>f.s==='Dişi').length,sires=[...new Set(foals.map(f=>f.sire))];
+  $('foal-stats').innerHTML=sv([[foals.length,'2026 tayı'],[di,'dişi'],[foals.length-di,'erkek'],[sires.length,'farklı aygır']]);
+  const F=[['all','Tümü',foals.length],['Dişi','Dişi',di],['Erkek','Erkek',foals.length-di]].concat(sires.map(x=>[x,x.replace(/ \(.*\)/,''),foals.filter(f=>f.sire===x).length]));
+  $('foal-f').innerHTML=F.map(([k,t,n])=>`<button type="button" data-f="${k}">${t} (${n})</button>`).join('');
+  $('foal-f').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ff=b.dataset.f;drawFoals()}});
+  drawFoals();
+  if($('hara-foals'))$('hara-foals').textContent=`2026 doğum mevsiminde haramızda ${foals.length} tay dünyaya geldi: ${di} dişi, ${foals.length-di} erkek. Taylarımızın her birinin doğum, tartım ve nalbant bilgileri Taylarımız sayfasındaki formlarında yer alıyor.`;
+}
+if($('yearlings'))$('yearlings').innerHTML=yearlings.map(f=>`<a class="mcard" href="#tay/${f.id}"><div class="mph">${fph(f)}</div><div class="mb"><h3>${fname(f)}</h3><div>${stag(f)} <span class="tag">${f.don}</span>${f.own?' <span class="tag">%50 ortak</span>':''}</div><div class="mm">${f.sire} × ${f.m}</div><div class="mm">${f.yr} doğumlu · ${fage(f)}</div></div></a>`).join('');
+const drawFoal=id=>{
+  const f=foals.find(x=>x.id===id)||yearlings.find(x=>x.id===id);
+  if(!f){$('foal-det').innerHTML='<p class="empty">Bu tay bulunamadı.</p>';return}
+  document.title=fname(f)+' · Çelikoğlu Ekürisi';
+  const gd=f.d&&f.cov?Math.round((toD(f.d)-toD(f.cov))/DAY):null;
+  const my=f.my||(f.mid?mares.find(x=>x.id===f.mid)?.y:null);
+  const mom=f.mid?`<a href="#kisrak/${f.mid}">${f.m}</a>`:f.m;
+  $('foal-det').innerHTML=`<h1 style="font-size:clamp(36px,4.5vw,52px);margin:0 0 6px">${fname(f)}</h1>
+<p style="margin:0 0 24px">${stag(f)} <span class="tag">${f.yr||f.d.slice(-4)} doğumlu</span></p>
+<div class="mdet"><div><div class="mph">${fph(f)}</div></div>
+<div class="mform">
+<section><h2>Kimlik</h2><dl>${f.n?row('Adı',f.n):''}${row('Cinsiyet',f.s)}${f.don?row('Don',f.don):''}${f.yr?row('Doğum yılı',f.yr):row('Doğum tarihi',f.d)}${row('Yaşı',fage(f))}${row('Baba',f.sire)}${row('Anne',mom)}${row('Annenin doğum yılı',my)}${f.own?row('Sahiplik',f.own):''}</dl></section>
+${f.yr?'':`<section><h2>Aşım ve doğum</h2><dl>${row('Son aşım tarihi',f.cov)}${row('Doğum tarihi',f.d)}${row('Gebelik süresi',gd+' gün')}</dl></section>`}
+<section><h2>Sağlık ve bakım</h2><dl>${(()=>{const l=klast(f.id)||(f.kg?[f.wd,f.kg]:null);return row('Son kilo',l?l[1]+' kg':null)+row('Son tartım tarihi',l?l[0]:null)})()}${(()=>{const l=nalLast(f.id);return row('Son nalbant tarihi',l?l[0]:f.nal)+row('Nalbant yorumu',l&&l[1]||f.nalc||(l?'<span class="em">Yorum bekleniyor</span>':null))})()}${row('Son kurt ilacı',kurtLast(f.id))}${row('Son hastalık / sakatlık',sagLast(f.id))}</dl></section>
+<section><h2>Kilo geçmişi</h2>${khTable(f.id,1)}</section>
+${nalTable(f.id)}
+<section><h2>Kurt ilacı geçmişi</h2>${kurtTable(f.id)}</section>
+<section><h2>Hastalık, sakatlık ve tedavi</h2>${sagTable(f.id)}</section>
+</div></div>`;
+};
+const tree=p=>`<div class="tree"><div class="g1 s" style="grid-row:1/5">${p.f}</div><div class="g1 d" style="grid-row:5/9">${p.m}</div><div class="g2 s" style="grid-row:1/3">${p.ff}</div><div class="g2 d" style="grid-row:3/5">${p.fm}</div><div class="g2 s" style="grid-row:5/7">${p.mf}</div><div class="g2 d" style="grid-row:7/9">${p.mm}</div>${p.g.map((x,i)=>`<div class="${i%2?'d':'s'}" style="grid-column:3;grid-row:${i+1}">${x}</div>`).join('')}</div>`;
+$('stallions').innerHTML=stallions.map(s=>`<article class="st" id="ayg-${s.n.toLowerCase().replace(/ /g,'-')}">
+<div class="pic">${s.photo?`<img src="${s.photo}" alt="${s.n}" style="object-position:${s.pos}" loading="lazy">`:`<svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="210" width="300" height="50" fill="var(--turf)"/>${stand(25,60,1.05,s.col)}</svg><em>Fotoğraf eklenecek</em>`}</div>
+<div class="info"><div><h3>${s.n}${s.org?` <span style="font-size:.55em;color:var(--mute)">(${s.org})</span>`:''}</h3><div class="meta">${[s.y?s.y+' doğumlu':'',s.don,s.station].filter(Boolean).join(' · ')}</div></div>
+<div class="fee"><span class="meta">2027 aşım ücreti</span><b>${tl(s.fee)}</b></div>
+<div class="cnt"><div><b>${s.apps}</b><span>Müracaat adedi</span></div><div><b>${s.covers}</b><span>Yapılan aşım adedi</span></div></div>
+${s.race?`<div class="meta">${s.race}</div><ul class="wins">${s.wins.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}</div>
+<div class="ped"><h4>Pedigri</h4>${s.ped?tree(s.ped):s.part?`<div class="part">${s.part.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`:`<div class="empty">Pedigri bilgisi yakında eklenecek.</div>`}<div style="display:flex;flex-wrap:wrap;gap:4px 24px"><a class="meta" href="${s.src}">pedigreequery.com’da tam pedigri</a>${s.tn?`<a class="meta" href="${s.tn}">TrueNicks’te nick analizi</a>`:''}</div></div>
+</article>`).join('');
+
+/* ---------- sayfa yönlendirme ---------- */
+/* Masraflar ve kazançlar: fin/YIL.json, yıl yıl (d: tarih, y: yıl, c: kategori, a: açıklama, u: tutar, eksi = gider) */
+{
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tlr=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
+  const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const FIN_YEARS=[2026,2025,2024,2023,2022,2021],OPEN_YEAR=2026;
+  let fin=[],base=[],live=[],per='all',lim=150,lastOpen='',ready=false;
+  const tag=y=>+y===OPEN_YEAR?`<span class="yt open">Güncelleniyor${lastOpen?' · son kayıt '+lastOpen:''}</span>`:`<span class="yt">Kesinleşti</span>`;
+  const catList=(rows,sign,el)=>{
+    const m={};rows.filter(r=>sign<0?r.u<0:r.u>0).forEach(r=>m[r.c]=(m[r.c]||0)+Math.abs(r.u));
+    let l=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+    if(l.length>12){const rest=l.slice(11).reduce((t,x)=>t+x[1],0);l=l.slice(0,11).concat([['Diğer kategoriler',rest]])}
+    const mx=l.length?l[0][1]:1;
+    $(el).innerHTML=l.map(([c,v])=>`<div class="cat"><span>${esc(c)}</span><div class="bar"><i style="width:${(v/mx*100).toFixed(1)}%;${sign>0?'background:var(--turf)':''}"></i></div><b>${tlr(v)}</b></div>`).join('')||'<p class="meta">Bu dönemde kayıt yok.</p>';
+  };
+  const list=()=>{
+    const q=$('fin-q').value.trim().toLocaleLowerCase('tr'),t=$('fin-type').value,c=$('fin-cat').value;
+    const l=fin.filter(r=>(per==='all'||r.y===+per)&&(!t||(t==='gider'?r.u<0:r.u>0))&&(!c||r.c===c)&&(!q||(r.c+' '+r.a).toLocaleLowerCase('tr').includes(q)));
+    const sum=l.reduce((s,r)=>s+r.u,0);
+    $('fin-sum').textContent=`${l.length.toLocaleString('tr-TR')} kayıt · toplam ${sum<0?'−':'+'}${tlr(Math.abs(sum))}`;
+    $('fin-rows').innerHTML=l.slice(0,lim).map(r=>`<tr><td style="white-space:nowrap">${esc(r.d)}</td><td>${esc(r.c)}${r.id?'<span class="ptag">panel</span>':''}</td><td>${esc(r.a)}</td><td class="n ${r.u<0?'fneg':'fpos'}">${r.u<0?'−':'+'}${tlr(Math.abs(r.u))}</td></tr>`).join('');
+    $('fin-more').hidden=l.length<=lim;
+  };
+  const draw=()=>{
+    const rows=fin.filter(r=>per==='all'||r.y===+per);
+    const g=rows.filter(r=>r.u<0).reduce((t,r)=>t-r.u,0),k=rows.filter(r=>r.u>0).reduce((t,r)=>t+r.u,0),net=k-g;
+    $('fin-stats').innerHTML=`<div><b class="fneg">${tlr(g)}</b><span>toplam gider</span></div><div><b class="fpos">${tlr(k)}</b><span>toplam gelir</span></div><div><b class="${net<0?'fneg':'fpos'}">${net<0?'−':''}${tlr(Math.abs(net))}</b><span>net</span></div>`;
+    let groups;
+    if(per==='all'){$('fin-ttl').textContent='Yıllara göre';groups=[...new Set(fin.map(r=>r.y))].sort((a,b)=>b-a).map(y=>({lab:y,key:String(y),rows:fin.filter(r=>r.y===y)}))}
+    else{$('fin-ttl').innerHTML=per+', aylara göre'+tag(per);groups=AY.map((n,i)=>({lab:n.slice(0,3),key:null,rows:rows.filter(r=>+r.d.slice(3,5)===i+1)})).filter(x=>x.rows.length)}
+    groups.forEach(x=>{x.g=x.rows.filter(r=>r.u<0).reduce((t,r)=>t-r.u,0);x.k=x.rows.filter(r=>r.u>0).reduce((t,r)=>t+r.u,0)});
+    const mx=Math.max(1,...groups.map(x=>Math.max(x.g,x.k)));
+    $('fin-flow').innerHTML='<div class="legend"><span><i style="background:var(--turf)"></i>Gelir</span><span><i style="background:var(--red)"></i>Gider</span></div>'+groups.map(x=>{const n=x.k-x.g;return `<div class="fl" ${x.key?`data-y="${x.key}" role="button" tabindex="0"`:''}><b>${x.lab}${x.key?(+x.key===OPEN_YEAR?' <small class="fpos" style="font-size:13px">açık</small>':' <small class="lk" aria-label="kesinleşti" style="font-size:13px;opacity:.7">🔒</small>'):''}</b><div class="bars"><i class="k" style="width:${(x.k/mx*100).toFixed(1)}%"></i><i class="g" style="width:${(x.g/mx*100).toFixed(1)}%"></i></div><span class="${n<0?'fneg':'fpos'}">Net ${n<0?'−':'+'}${tlr(Math.abs(n))}</span></div>`}).join('');
+    catList(rows,-1,'fin-cg');catList(rows,1,'fin-ck');
+    const cats=[...new Set(rows.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'tr'));
+    const cs=$('fin-cat'),cv=cs.value;cs.innerHTML='<option value="">Tüm kategoriler</option>'+cats.map(c=>`<option${c===cv?' selected':''}>${esc(c)}</option>`).join('');
+    list();
+    document.querySelectorAll('#fin-years button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===per)));
+  };
+  const setPer=y=>{per=y;lim=150;draw()};
+  const dk=d=>d.split('.').reverse().join('');
+  const head=()=>{
+    fin=live.concat(base);
+    const last=fin.reduce((m,r)=>{const k=dk(r.d);return k>m.k?{k,d:r.d}:m},{k:'',d:''});
+    const lo=fin.filter(r=>r.y>=OPEN_YEAR).reduce((m,r)=>{const k=dk(r.d);return k>m.k?{k,d:r.d}:m},{k:'',d:''});lastOpen=lo.d;
+    $('fin-upd').textContent=`Hara ve TJK hesabı · ${fin.length.toLocaleString('tr-TR')} kayıt · ${FIN_YEARS.at(-1)}–${Math.max(OPEN_YEAR,...fin.map(r=>r.y))} · son kayıt ${last.d}`;
+    const ys=[...new Set(fin.map(r=>r.y))].sort((a,b)=>b-a);
+    $('fin-years').innerHTML=`<button type="button" data-y="all">Tüm dönem</button>`+ys.map(y=>`<button type="button" data-y="${y}">${y}${y>=OPEN_YEAR?'':'<span class="lk" aria-label="kesinleşti">🔒</span>'}</button>`).join('');
+    $('fa-cats').innerHTML=[...new Set(fin.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'tr')).map(c=>`<option value="${esc(c)}">`).join('');
+  };
+  const refresh=()=>{if(!ready)return;head();draw()};
+  /* Panel: kayıtlar artifact veritabanında, "fin" koleksiyonunda (d, y, c, a, u, t). Yalnızca sahibi yazar. */
+  const num=v=>{v=String(v).trim().replace(/\s|₺|tl/gi,'');if(!v)return NaN;if(/,/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return +v};
+  const amt=v=>{const p=String(v).split(/[x×*]/i);if(p.length>2)return NaN;return p.map(num).reduce((a,b)=>a*b,1)};
+  const msg=(t,bad)=>{const m=$('fa-msg');m.textContent=t;m.style.color=bad?'var(--red)':'var(--turf)'};
+  const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+  $('fa-d').value=today();
+  $('fa-u').addEventListener('input',()=>{const v=$('fa-u').value,n=amt(v);$('fa-calc').textContent=/[x×*]/i.test(v)&&n>0?'= '+tlr(n):''});
+  const mine=()=>{
+    const l=live.slice(0,20);$('fin-mine').hidden=!l.length;
+    $('fin-mine-l').innerHTML=l.map(r=>`<li><span><b>${esc(r.d)}</b> · ${esc(r.c)}${r.a?' · '+esc(r.a):''} · <b class="${r.u<0?'fneg':'fpos'}">${r.u<0?'−':'+'}${tlr(Math.abs(r.u))}</b></span><button type="button" data-id="${esc(r.id)}">Sil</button></li>`).join('');
+  };
+  (async()=>{
+    let db=null;try{db=window.claude&&await window.claude.use('db')}catch(e){}
+    if(!db)return;
+    $('fin-add').hidden=false;$('fin-add-st').textContent='Yükleniyor…';
+    const col=db.collection('fin');
+    const tm=setTimeout(()=>{$('fin-add-st').textContent='Panel kayıtlarına şu an ulaşılamıyor'},10000);
+    col.onSnapshot(sn=>{
+      clearTimeout(tm);
+      live=sn.docs.map(x=>({...x.data(),id:x.id})).filter(r=>r&&typeof r.u==='number'&&r.d&&r.c).sort((a,b)=>dk(b.d).localeCompare(dk(a.d))||(b.t||0)-(a.t||0));
+      $('fin-add-st').textContent=live.length?live.length+' panel kaydı':'';
+      mine();refresh();
+    },()=>{clearTimeout(tm);$('fin-add-st').textContent='Panel kayıtları okunamadı'});
+    let busy=false;
+    $('fin-form').addEventListener('submit',async e=>{
+      e.preventDefault();if(busy)return;
+      const iso=$('fa-d').value,c=$('fa-c').value.trim().replace(/\s+/g,' '),a=$('fa-a').value.trim().replace(/\s+/g,' '),n=amt($('fa-u').value),gelir=$('fin-form').ft.value==='gelir';
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return msg('Tarih seçin.',1);
+      const [Y,M,D]=iso.split('-');
+      if(+Y<OPEN_YEAR)return msg(`${Y} yılı kapandı. Yalnızca ${OPEN_YEAR} ve sonrasına kayıt eklenir.`,1);
+      if(!c)return msg('Kategori yazın.',1);
+      if(!(n>0))return msg('Tutarı rakamla yazın, örn. 8.160 ya da 272x30.',1);
+      const r={d:`${D}.${M}.${Y}`,y:+Y,c:c.slice(0,60),a:a.slice(0,200),u:Math.round(n*100)/100*(gelir?1:-1),t:Date.now()};
+      busy=true;$('fa-go').disabled=true;msg('Kaydediliyor…');
+      try{
+        await col.doc(r.t.toString(36)+Math.random().toString(36).slice(2,6)).set(r);
+        msg(`Kaydedildi: ${r.d} · ${r.c} · ${gelir?'+':'−'}${tlr(Math.abs(r.u))}`);
+        $('fa-u').value='';$('fa-a').value='';$('fa-calc').textContent='';
+      }catch(err){msg('Kaydedilemedi. Kayıt eklemek için sayfanın sahibi olmanız gerekir; sonra tekrar deneyin.',1)}
+      busy=false;$('fa-go').disabled=false;
+    });
+    $('fin-mine-l').addEventListener('click',async e=>{
+      const b=e.target.closest('button[data-id]');if(!b)return;
+      if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Silinsin mi?';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Sil'}},4000);return}
+      b.disabled=true;b.textContent='Siliniyor…';
+      try{await col.doc(b.dataset.id).delete()}catch(err){b.disabled=false;b.classList.remove('sure');b.textContent='Sil';msg('Silinemedi.',1)}
+    });
+  })();
+  Promise.all(FIN_YEARS.map(y=>fetch('fin/'+y+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(ds=>{
+    base=ds.flat().filter(r=>r&&typeof r.u==='number');
+    if(!base.length)throw 0;
+    $('fin-empty').hidden=true;$('fin-body').hidden=false;
+    head();
+    $('fin-years').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPer(b.dataset.y)});
+    $('fin-flow').addEventListener('click',e=>{const r=e.target.closest('[data-y]');if(r)setPer(r.dataset.y)});
+    $('fin-flow').addEventListener('keydown',e=>{const r=e.target.closest('[data-y]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setPer(r.dataset.y)}});
+    $('fin-q').addEventListener('input',()=>{lim=150;list()});$('fin-type').addEventListener('change',()=>{lim=150;list()});$('fin-cat').addEventListener('change',()=>{lim=150;list()});
+    $('fin-more').addEventListener('click',()=>{lim+=300;list()});
+    ready=true;draw();
+  }).catch(()=>{$('fin-empty').textContent='Kayıtlar yüklenemedi. Sayfayı yenileyip tekrar deneyin.';$('fin-upd').textContent='Hara ve TJK hesabı';});
+}
+const pages={'':'p-home',hipodrom:'p-hipodrom',yetistiricilik:'p-yetistiricilik',hara:'p-hara',kisraklar:'p-kisraklar',taylar:'p-taylar',aygirlar:'p-aygirlar',masraflar:'p-masraflar'};
+const show=()=>{
+  let h=decodeURIComponent(location.hash.slice(1)),mare=null,foal=null;
+  if(h.startsWith('kisrak/')){mare=h.slice(7);h='kisraklar'}else if(h.startsWith('tay/')){foal=h.slice(4);h='taylar'}else if(!(h in pages))h='';
+  for(const [k,id] of Object.entries(pages))$(id).classList.toggle('on',k===h&&!mare&&!foal);
+  $('p-kisrak').classList.toggle('on',!!mare);
+  $('p-tay').classList.toggle('on',!!foal);
+  if(mare)drawMare(mare);else if(foal)drawFoal(foal);else document.title='Çelikoğlu Ekürisi';
+  document.querySelectorAll('.nav nav a').forEach(a=>{if(a.dataset.p===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+show();
+}
+addEventListener('hashchange',()=>setTimeout(()=>document.querySelectorAll('.banner video').forEach(v=>{try{v.muted=true;if(v.offsetParent)v.play().catch(()=>{});}catch(e){}}),50));
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>
