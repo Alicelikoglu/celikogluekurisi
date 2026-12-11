@@ -306,6 +306,7 @@ footer p{margin:4px 0}
 <a href="#kisraklar" data-p="kisraklar">Kısrak Kadromuz</a>
 <a href="#taylar" data-p="taylar">Taylarımız</a>
 <a href="#aygirlar" data-p="aygirlar">Aygırlar</a>
+<a href="#guncel" data-p="guncel">Güncel</a>
 </nav>
 </div>
 </header>
@@ -491,6 +492,23 @@ footer p{margin:4px 0}
 </div>
 </div></div>
 </section>
+
+<!-- GÜNCEL: data/kosular.json her gün TJK'dan kendiliğinden güncellenir (scripts/tjk.py) -->
+<section class="page" id="p-guncel">
+<div class="band"><div class="wrap">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:8px">Güncel</h1>
+<p class="meta" id="g-upd" style="margin:0 0 24px">Yükleniyor…</p>
+<h2>Yaklaşan koşular</h2>
+<ul class="races" id="g-next"></ul>
+<h2 style="margin-top:40px">Koşu sonuçları</h2>
+<div class="years" id="g-filter" role="group" aria-label="Ata göre süz"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>At</th><th>Koşu</th><th class="n">Sıra</th><th class="n">Derece</th><th>Jokey</th><th>Tekrar</th></tr></thead><tbody id="g-res"></tbody></table></div>
+<button type="button" class="morebtn" id="g-more" hidden>Daha fazla göster</button>
+<p class="note" style="margin-top:16px">Yetiştirdiğimiz ve sahibi olduğumuz atlar. Kaynak: TJK, günde iki kez kendiliğinden güncellenir.</p>
+</div></div>
+</section>
+
+
 </main>
 
 <footer class="band"><div class="wrap">
@@ -1066,7 +1084,7 @@ ${s.race?`<div class="meta">${s.race}</div><ul class="wins">${s.wins.map(w=>`<li
 </article>`).join('');
 
 /* ---------- sayfa yönlendirme ---------- */
-const pages={'':'p-home',hipodrom:'p-hipodrom',yetistiricilik:'p-yetistiricilik',hara:'p-hara',kisraklar:'p-kisraklar',taylar:'p-taylar',aygirlar:'p-aygirlar'};
+const pages={'':'p-home',hipodrom:'p-hipodrom',yetistiricilik:'p-yetistiricilik',hara:'p-hara',kisraklar:'p-kisraklar',taylar:'p-taylar',aygirlar:'p-aygirlar',guncel:'p-guncel'};
 const show=()=>{
   let h=decodeURIComponent(location.hash.slice(1)),mare=null,foal=null;
   if(h.startsWith('kisrak/')){mare=h.slice(7);h='kisraklar'}else if(h.startsWith('tay/')){foal=h.slice(4);h='taylar'}else if(!(h in pages))h='';
@@ -1081,6 +1099,33 @@ window.addEventListener('hashchange',show);
 show();
 }
 addEventListener('hashchange',()=>setTimeout(()=>document.querySelectorAll('.banner video').forEach(v=>{try{v.muted=true;if(v.offsetParent)v.play().catch(()=>{});}catch(e){}}),50));
+</script>
+<script>
+/* Güncel: data/kosular.json'u okur */
+(()=>{
+const $=id=>document.getElementById(id),E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>String(s||'');
+const toD=s=>{const [d,m,y]=String(s).split('.');return new Date(+y,m-1,+d)};
+let all=[],flt='',lim=30;
+const draw=()=>{
+  const L=all.filter(k=>!flt||k.at_id===flt);
+  $('g-res').innerHTML=L.slice(0,lim).map(k=>{const p=parseInt(k.sira);return `<tr><td>${E(k.tarih)}</td><td><b>${E(cap(k.at))}</b></td><td>${E([k.cins,[k.sehir,k.mesafe&&k.mesafe+' m',k.pist].filter(Boolean).join(' ')].filter(Boolean).join(' · '))}</td><td class="n">${p?`<span class="pos${p===1?' p1':''}">${p}</span>`:E(k.sira)}</td><td class="n">${E(k.derece)}</td><td>${E(k.jokey)}</td><td>${k.video?`<a href="${E(k.video)}" target="_blank" rel="noopener">İzle ▶</a>`:''}</td></tr>`}).join('')||'<tr><td colspan="7">Kayıt yok.</td></tr>';
+  $('g-more').hidden=L.length<=lim;
+  document.querySelectorAll('#g-filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===flt));
+};
+fetch('data/kosular.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  $('g-upd').textContent='Son güncelleme: '+d.guncelleme+' · Kaynak: '+d.kaynak;
+  const Y=(d.yaklasan||[]).slice().sort((a,b)=>toD(a.tarih)-toD(b.tarih)||String(a.saat).localeCompare(b.saat));
+  $('g-next').innerHTML=Y.length?Y.map(y=>{const t=toD(y.tarih);return `<li><div class="d">${t.getDate()}<small>${t.toLocaleDateString('tr-TR',{month:'short',weekday:'short'})}</small></div><div><strong>${E(cap(y.at))}</strong><div class="m">${E(y.sehir)} · ${E(y.kosu_no)}. koşu ${E(y.saat)} · ${E(y.kosul)}</div><div class="m">${[y.jokey&&'Jokey: '+y.jokey,y.kilo&&y.kilo+' kg',y.start&&'Start: '+y.start].filter(Boolean).map(E).join(' · ')} · <a href="${E(y.program)}" target="_blank" rel="noopener">Program</a></div></div></li>`}).join(''):'<li><div></div><div class="m">Önümüzdeki günlerde kayıtlı koşu yok.</div></li>';
+  all=d.kosular||[];
+  const ids=[...new Set(all.map(k=>k.at_id))];
+  const names=Object.fromEntries(all.map(k=>[k.at_id,k.at]));
+  $('g-filter').innerHTML=`<button type="button" data-id="">Tümü</button>`+ids.sort((a,b)=>names[a].localeCompare(names[b],'tr')).map(i=>`<button type="button" data-id="${E(i)}">${E(cap(names[i]))}</button>`).join('');
+  $('g-filter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.id;lim=30;draw()}});
+  $('g-more').addEventListener('click',()=>{lim+=60;draw()});
+  draw();
+}).catch(()=>{$('g-upd').textContent='Veriler ilk güncellemeden sonra burada görünecek.';$('g-next').innerHTML='';$('g-res').innerHTML=''});
+})();
 </script>
 <script src="i18n.js"></script>
 </body>
