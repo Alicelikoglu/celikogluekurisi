@@ -1117,6 +1117,18 @@ fetch('data/kosular.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r
   $('g-upd').textContent='Son güncelleme: '+d.guncelleme+' · Kaynak: '+d.kaynak;
   const Y=(d.yaklasan||[]).slice().sort((a,b)=>toD(a.tarih)-toD(b.tarih)||String(a.saat).localeCompare(b.saat));
   $('g-next').innerHTML=Y.length?Y.map(y=>{const t=toD(y.tarih);return `<li><div class="d">${t.getDate()}<small>${t.toLocaleDateString('tr-TR',{month:'short',weekday:'short'})}</small></div><div><strong>${E(cap(y.at))}</strong><div class="m">${E(y.sehir)} · ${E(y.kosu_no)}. koşu ${E(y.saat)} · ${E(y.kosul)}</div><div class="m">${[y.jokey&&'Jokey: '+y.jokey,y.kilo&&y.kilo+' kg',y.start&&'Start: '+y.start].filter(Boolean).map(E).join(' · ')} · <a href="${E(y.program)}" target="_blank" rel="noopener">Program</a></div></div></li>`}).join(''):'<li><div></div><div class="m">Önümüzdeki günlerde kayıtlı koşu yok.</div></li>';
+  /* Yetiştiricilik > Yetiştirdiğimiz atlar: TJK'daki yetiştirici kaydından */
+  const B=(d.atlar||[]).filter(a=>(a.kaynak||[]).includes('yetistirdik'));
+  if(B.length&&$('bred')){
+    const ours=a=>/ÇELİKOĞLU/.test(a.sahip||'');
+    const yr=a=>{const m=String(a.dogum||'').match(/(\d{4})/);return m?+m[1]:new Date().getFullYear()-parseInt(a.yas)};
+    B.sort((a,b)=>(a.oldu-b.oldu)||(yr(a)-yr(b))||a.ad.localeCompare(b.ad,'tr'));
+    const tr=a=>{const st=a.oldu?'<span class="tag r">Öldü</span>':ours(a)?'<span class="tag g">Bizde</span>':`<span class="tag">${E(cap(a.sahip||'Satıldı'))}</span>`;
+      const ek=[a.son_kosu&&'Son koşu '+a.son_kosu,a.ikramiye&&a.ikramiye+' ₺'].filter(Boolean).map(E).join(' · ');
+      return `<tr><td><b><a href="${E(a.tjk)}" target="_blank" rel="noopener">${E(a.ad)}</a></b></td><td>${E(a.irk)} · ${E(String(a.yas).replace(/\s+/g,' '))}</td><td>${E(a.baba)}${a.anne?' – '+E(a.anne):''}</td><td>${st}${ek?`<div class="m" style="font-size:13px;color:var(--mute)">${ek}</div>`:''}</td></tr>`};
+    const f26=[...$('bred').querySelectorAll('tr')].filter(r=>/Harada/.test(r.textContent)).map(r=>r.outerHTML).join('');
+    $('bred').innerHTML=B.map(tr).join('')+f26;
+  }
   all=d.kosular||[];
   const ids=[...new Set(all.map(k=>k.at_id))];
   const names=Object.fromEntries(all.map(k=>[k.at_id,k.at]));
