@@ -306,7 +306,6 @@ footer p{margin:4px 0}
 <a href="#kisraklar" data-p="kisraklar">Kısrak Kadromuz</a>
 <a href="#taylar" data-p="taylar">Taylarımız</a>
 <a href="#aygirlar" data-p="aygirlar">Aygırlar</a>
-<a href="#masraflar" data-p="masraflar">Masraflar</a>
 </nav>
 </div>
 </header>
@@ -423,50 +422,6 @@ footer p{margin:4px 0}
 </div></div>
 </section>
 
-<!-- MASRAFLAR -->
-<section class="page" id="p-masraflar">
-<div class="band" style="padding-bottom:0"><div class="wrap">
-<h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:8px">Masraflar ve kazançlar</h1>
-<p class="meta" style="margin:0 0 20px" id="fin-upd">Hara ve TJK hesabı yükleniyor…</p>
-<div class="years" id="fin-years" role="group" aria-label="Dönem seçin"></div>
-<details class="fadd" id="fin-add" hidden>
-<summary>Gelir / gider ekle <span class="meta" id="fin-add-st" style="font-weight:400;font-size:14px;margin-left:auto"></span></summary>
-<form id="fin-form" novalidate autocomplete="off">
-<div class="ftype" role="radiogroup" aria-label="Tür"><label><input type="radio" name="ft" value="gider" checked>Gider</label><label><input type="radio" name="ft" value="gelir">Gelir</label></div>
-<label>Tarih<input type="date" id="fa-d" required></label>
-<label>Kategori<input id="fa-c" list="fa-cats" placeholder="Örn. Yem, Nakliye" required></label>
-<label>Tutar (₺)<input id="fa-u" inputmode="decimal" placeholder="Örn. 8.160 ya da 272x30" required><span class="fcalc" id="fa-calc"></span></label>
-<label class="wide">Açıklama<input id="fa-a" placeholder="Örn. 272 adet balya taşındı"></label>
-<div class="wide" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button type="submit" class="go" id="fa-go">Kaydet</button><span role="status" id="fa-msg" style="font-size:15px"></span></div>
-<datalist id="fa-cats"></datalist>
-</form>
-<div class="fmine" id="fin-mine" hidden><h3>Panelden eklenen son kayıtlar</h3><ul id="fin-mine-l"></ul></div>
-</details>
-<p class="finnote" id="fin-note">2021–2025 yılları kapandı; bu yılların kayıtları kesinleşti ve değiştirilmiyor. Yalnızca 2026 hesabı güncelleniyor.</p>
-</div></div>
-<div class="band" style="padding-top:8px"><div class="wrap">
-<div id="fin-empty" class="empty" style="font-size:17px;padding:28px">Kayıtlar yükleniyor…</div>
-<div id="fin-body" hidden>
-<div class="stats fin3" id="fin-stats"></div>
-<h2 style="margin-top:36px" id="fin-ttl">Yıllara göre</h2>
-<div class="flow" id="fin-flow"></div>
-<div class="cols" style="margin-top:36px">
-<div><h2>Giderler, kategoriye göre</h2><div id="fin-cg"></div></div>
-<div><h2>Gelirler, kategoriye göre</h2><div id="fin-ck"></div></div>
-</div>
-<h2 style="margin-top:40px">Tüm kayıtlar</h2>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-<input id="fin-q" type="search" placeholder="Ara: kategori, açıklama, at adı" aria-label="Kayıtlarda ara" style="font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 260px">
-<select id="fin-cat" aria-label="Kategori" style="font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%"></select>
-<select id="fin-type" aria-label="Tür" style="font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><option value="">Gelir ve gider</option><option value="gider">Sadece gider</option><option value="gelir">Sadece gelir</option></select>
-</div>
-<p class="meta" id="fin-sum" style="margin:0 0 8px"></p>
-<div class="scroll"><table class="stack"><thead><tr><th>Tarih</th><th>Kategori</th><th>Açıklama</th><th class="n">Tutar</th></tr></thead><tbody id="fin-rows"></tbody></table></div>
-<button type="button" id="fin-more" class="morebtn" hidden>Daha fazla göster</button>
-<p class="note">Kaynak: HARA VE TJK hesap dosyası (2021–2026 at hesabı sayfaları). Eksi tutarlar gider, artı tutarlar gelirdir. 2021–2023 sayfasında kümülatif toplam olarak işaretli mutabakat ve sene sonu satırları hesaba katılmamıştır.</p>
-</div>
-</div></div>
-</section>
 
 <!-- KISRAK KADROMUZ -->
 <section class="page" id="p-kisraklar">
@@ -555,7 +510,6 @@ footer p{margin:4px 0}
 <p><a href="#kisraklar">Kısrak Kadromuz</a></p>
 <p><a href="#taylar">Taylarımız</a></p>
 <p><a href="#aygirlar">Aygırlar</a></p>
-<p><a href="#masraflar">Masraflar ve kazançlar</a></p>
 </div>
 <div>
 <h3>Eküri forması</h3>
@@ -1112,119 +1066,7 @@ ${s.race?`<div class="meta">${s.race}</div><ul class="wins">${s.wins.map(w=>`<li
 </article>`).join('');
 
 /* ---------- sayfa yönlendirme ---------- */
-/* Masraflar ve kazançlar: fin/YIL.json, yıl yıl (d: tarih, y: yıl, c: kategori, a: açıklama, u: tutar, eksi = gider) */
-{
-  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const tlr=n=>Math.round(n).toLocaleString('tr-TR')+' ₺';
-  const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  const FIN_YEARS=[2026,2025,2024,2023,2022,2021],OPEN_YEAR=2026;
-  let fin=[],base=[],live=[],per='all',lim=150,lastOpen='',ready=false;
-  const tag=y=>+y===OPEN_YEAR?`<span class="yt open">Güncelleniyor${lastOpen?' · son kayıt '+lastOpen:''}</span>`:`<span class="yt">Kesinleşti</span>`;
-  const catList=(rows,sign,el)=>{
-    const m={};rows.filter(r=>sign<0?r.u<0:r.u>0).forEach(r=>m[r.c]=(m[r.c]||0)+Math.abs(r.u));
-    let l=Object.entries(m).sort((a,b)=>b[1]-a[1]);
-    if(l.length>12){const rest=l.slice(11).reduce((t,x)=>t+x[1],0);l=l.slice(0,11).concat([['Diğer kategoriler',rest]])}
-    const mx=l.length?l[0][1]:1;
-    $(el).innerHTML=l.map(([c,v])=>`<div class="cat"><span>${esc(c)}</span><div class="bar"><i style="width:${(v/mx*100).toFixed(1)}%;${sign>0?'background:var(--turf)':''}"></i></div><b>${tlr(v)}</b></div>`).join('')||'<p class="meta">Bu dönemde kayıt yok.</p>';
-  };
-  const list=()=>{
-    const q=$('fin-q').value.trim().toLocaleLowerCase('tr'),t=$('fin-type').value,c=$('fin-cat').value;
-    const l=fin.filter(r=>(per==='all'||r.y===+per)&&(!t||(t==='gider'?r.u<0:r.u>0))&&(!c||r.c===c)&&(!q||(r.c+' '+r.a).toLocaleLowerCase('tr').includes(q)));
-    const sum=l.reduce((s,r)=>s+r.u,0);
-    $('fin-sum').textContent=`${l.length.toLocaleString('tr-TR')} kayıt · toplam ${sum<0?'−':'+'}${tlr(Math.abs(sum))}`;
-    $('fin-rows').innerHTML=l.slice(0,lim).map(r=>`<tr><td style="white-space:nowrap">${esc(r.d)}</td><td>${esc(r.c)}${r.id?'<span class="ptag">panel</span>':''}</td><td>${esc(r.a)}</td><td class="n ${r.u<0?'fneg':'fpos'}">${r.u<0?'−':'+'}${tlr(Math.abs(r.u))}</td></tr>`).join('');
-    $('fin-more').hidden=l.length<=lim;
-  };
-  const draw=()=>{
-    const rows=fin.filter(r=>per==='all'||r.y===+per);
-    const g=rows.filter(r=>r.u<0).reduce((t,r)=>t-r.u,0),k=rows.filter(r=>r.u>0).reduce((t,r)=>t+r.u,0),net=k-g;
-    $('fin-stats').innerHTML=`<div><b class="fneg">${tlr(g)}</b><span>toplam gider</span></div><div><b class="fpos">${tlr(k)}</b><span>toplam gelir</span></div><div><b class="${net<0?'fneg':'fpos'}">${net<0?'−':''}${tlr(Math.abs(net))}</b><span>net</span></div>`;
-    let groups;
-    if(per==='all'){$('fin-ttl').textContent='Yıllara göre';groups=[...new Set(fin.map(r=>r.y))].sort((a,b)=>b-a).map(y=>({lab:y,key:String(y),rows:fin.filter(r=>r.y===y)}))}
-    else{$('fin-ttl').innerHTML=per+', aylara göre'+tag(per);groups=AY.map((n,i)=>({lab:n.slice(0,3),key:null,rows:rows.filter(r=>+r.d.slice(3,5)===i+1)})).filter(x=>x.rows.length)}
-    groups.forEach(x=>{x.g=x.rows.filter(r=>r.u<0).reduce((t,r)=>t-r.u,0);x.k=x.rows.filter(r=>r.u>0).reduce((t,r)=>t+r.u,0)});
-    const mx=Math.max(1,...groups.map(x=>Math.max(x.g,x.k)));
-    $('fin-flow').innerHTML='<div class="legend"><span><i style="background:var(--turf)"></i>Gelir</span><span><i style="background:var(--red)"></i>Gider</span></div>'+groups.map(x=>{const n=x.k-x.g;return `<div class="fl" ${x.key?`data-y="${x.key}" role="button" tabindex="0"`:''}><b>${x.lab}${x.key?(+x.key===OPEN_YEAR?' <small class="fpos" style="font-size:13px">açık</small>':' <small class="lk" aria-label="kesinleşti" style="font-size:13px;opacity:.7">🔒</small>'):''}</b><div class="bars"><i class="k" style="width:${(x.k/mx*100).toFixed(1)}%"></i><i class="g" style="width:${(x.g/mx*100).toFixed(1)}%"></i></div><span class="${n<0?'fneg':'fpos'}">Net ${n<0?'−':'+'}${tlr(Math.abs(n))}</span></div>`}).join('');
-    catList(rows,-1,'fin-cg');catList(rows,1,'fin-ck');
-    const cats=[...new Set(rows.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'tr'));
-    const cs=$('fin-cat'),cv=cs.value;cs.innerHTML='<option value="">Tüm kategoriler</option>'+cats.map(c=>`<option${c===cv?' selected':''}>${esc(c)}</option>`).join('');
-    list();
-    document.querySelectorAll('#fin-years button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.y===per)));
-  };
-  const setPer=y=>{per=y;lim=150;draw()};
-  const dk=d=>d.split('.').reverse().join('');
-  const head=()=>{
-    fin=live.concat(base);
-    const last=fin.reduce((m,r)=>{const k=dk(r.d);return k>m.k?{k,d:r.d}:m},{k:'',d:''});
-    const lo=fin.filter(r=>r.y>=OPEN_YEAR).reduce((m,r)=>{const k=dk(r.d);return k>m.k?{k,d:r.d}:m},{k:'',d:''});lastOpen=lo.d;
-    $('fin-upd').textContent=`Hara ve TJK hesabı · ${fin.length.toLocaleString('tr-TR')} kayıt · ${FIN_YEARS.at(-1)}–${Math.max(OPEN_YEAR,...fin.map(r=>r.y))} · son kayıt ${last.d}`;
-    const ys=[...new Set(fin.map(r=>r.y))].sort((a,b)=>b-a);
-    $('fin-years').innerHTML=`<button type="button" data-y="all">Tüm dönem</button>`+ys.map(y=>`<button type="button" data-y="${y}">${y}${y>=OPEN_YEAR?'':'<span class="lk" aria-label="kesinleşti">🔒</span>'}</button>`).join('');
-    $('fa-cats').innerHTML=[...new Set(fin.map(r=>r.c))].sort((a,b)=>a.localeCompare(b,'tr')).map(c=>`<option value="${esc(c)}">`).join('');
-  };
-  const refresh=()=>{if(!ready)return;head();draw()};
-  /* Panel: kayıtlar artifact veritabanında, "fin" koleksiyonunda (d, y, c, a, u, t). Yalnızca sahibi yazar. */
-  const num=v=>{v=String(v).trim().replace(/\s|₺|tl/gi,'');if(!v)return NaN;if(/,/.test(v))v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return +v};
-  const amt=v=>{const p=String(v).split(/[x×*]/i);if(p.length>2)return NaN;return p.map(num).reduce((a,b)=>a*b,1)};
-  const msg=(t,bad)=>{const m=$('fa-msg');m.textContent=t;m.style.color=bad?'var(--red)':'var(--turf)'};
-  const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
-  $('fa-d').value=today();
-  $('fa-u').addEventListener('input',()=>{const v=$('fa-u').value,n=amt(v);$('fa-calc').textContent=/[x×*]/i.test(v)&&n>0?'= '+tlr(n):''});
-  const mine=()=>{
-    const l=live.slice(0,20);$('fin-mine').hidden=!l.length;
-    $('fin-mine-l').innerHTML=l.map(r=>`<li><span><b>${esc(r.d)}</b> · ${esc(r.c)}${r.a?' · '+esc(r.a):''} · <b class="${r.u<0?'fneg':'fpos'}">${r.u<0?'−':'+'}${tlr(Math.abs(r.u))}</b></span><button type="button" data-id="${esc(r.id)}">Sil</button></li>`).join('');
-  };
-  (async()=>{
-    let db=null;try{db=window.claude&&await window.claude.use('db')}catch(e){}
-    if(!db)return;
-    $('fin-add').hidden=false;$('fin-add-st').textContent='Yükleniyor…';
-    const col=db.collection('fin');
-    const tm=setTimeout(()=>{$('fin-add-st').textContent='Panel kayıtlarına şu an ulaşılamıyor'},10000);
-    col.onSnapshot(sn=>{
-      clearTimeout(tm);
-      live=sn.docs.map(x=>({...x.data(),id:x.id})).filter(r=>r&&typeof r.u==='number'&&r.d&&r.c).sort((a,b)=>dk(b.d).localeCompare(dk(a.d))||(b.t||0)-(a.t||0));
-      $('fin-add-st').textContent=live.length?live.length+' panel kaydı':'';
-      mine();refresh();
-    },()=>{clearTimeout(tm);$('fin-add-st').textContent='Panel kayıtları okunamadı'});
-    let busy=false;
-    $('fin-form').addEventListener('submit',async e=>{
-      e.preventDefault();if(busy)return;
-      const iso=$('fa-d').value,c=$('fa-c').value.trim().replace(/\s+/g,' '),a=$('fa-a').value.trim().replace(/\s+/g,' '),n=amt($('fa-u').value),gelir=$('fin-form').ft.value==='gelir';
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return msg('Tarih seçin.',1);
-      const [Y,M,D]=iso.split('-');
-      if(+Y<OPEN_YEAR)return msg(`${Y} yılı kapandı. Yalnızca ${OPEN_YEAR} ve sonrasına kayıt eklenir.`,1);
-      if(!c)return msg('Kategori yazın.',1);
-      if(!(n>0))return msg('Tutarı rakamla yazın, örn. 8.160 ya da 272x30.',1);
-      const r={d:`${D}.${M}.${Y}`,y:+Y,c:c.slice(0,60),a:a.slice(0,200),u:Math.round(n*100)/100*(gelir?1:-1),t:Date.now()};
-      busy=true;$('fa-go').disabled=true;msg('Kaydediliyor…');
-      try{
-        await col.doc(r.t.toString(36)+Math.random().toString(36).slice(2,6)).set(r);
-        msg(`Kaydedildi: ${r.d} · ${r.c} · ${gelir?'+':'−'}${tlr(Math.abs(r.u))}`);
-        $('fa-u').value='';$('fa-a').value='';$('fa-calc').textContent='';
-      }catch(err){msg('Kaydedilemedi. Kayıt eklemek için sayfanın sahibi olmanız gerekir; sonra tekrar deneyin.',1)}
-      busy=false;$('fa-go').disabled=false;
-    });
-    $('fin-mine-l').addEventListener('click',async e=>{
-      const b=e.target.closest('button[data-id]');if(!b)return;
-      if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Silinsin mi?';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='Sil'}},4000);return}
-      b.disabled=true;b.textContent='Siliniyor…';
-      try{await col.doc(b.dataset.id).delete()}catch(err){b.disabled=false;b.classList.remove('sure');b.textContent='Sil';msg('Silinemedi.',1)}
-    });
-  })();
-  Promise.all(FIN_YEARS.map(y=>fetch('fin/'+y+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))).then(ds=>{
-    base=ds.flat().filter(r=>r&&typeof r.u==='number');
-    if(!base.length)throw 0;
-    $('fin-empty').hidden=true;$('fin-body').hidden=false;
-    head();
-    $('fin-years').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPer(b.dataset.y)});
-    $('fin-flow').addEventListener('click',e=>{const r=e.target.closest('[data-y]');if(r)setPer(r.dataset.y)});
-    $('fin-flow').addEventListener('keydown',e=>{const r=e.target.closest('[data-y]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setPer(r.dataset.y)}});
-    $('fin-q').addEventListener('input',()=>{lim=150;list()});$('fin-type').addEventListener('change',()=>{lim=150;list()});$('fin-cat').addEventListener('change',()=>{lim=150;list()});
-    $('fin-more').addEventListener('click',()=>{lim+=300;list()});
-    ready=true;draw();
-  }).catch(()=>{$('fin-empty').textContent='Kayıtlar yüklenemedi. Sayfayı yenileyip tekrar deneyin.';$('fin-upd').textContent='Hara ve TJK hesabı';});
-}
-const pages={'':'p-home',hipodrom:'p-hipodrom',yetistiricilik:'p-yetistiricilik',hara:'p-hara',kisraklar:'p-kisraklar',taylar:'p-taylar',aygirlar:'p-aygirlar',masraflar:'p-masraflar'};
+const pages={'':'p-home',hipodrom:'p-hipodrom',yetistiricilik:'p-yetistiricilik',hara:'p-hara',kisraklar:'p-kisraklar',taylar:'p-taylar',aygirlar:'p-aygirlar'};
 const show=()=>{
   let h=decodeURIComponent(location.hash.slice(1)),mare=null,foal=null;
   if(h.startsWith('kisrak/')){mare=h.slice(7);h='kisraklar'}else if(h.startsWith('tay/')){foal=h.slice(4);h='taylar'}else if(!(h in pages))h='';
