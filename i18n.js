@@ -17,6 +17,8 @@ const D=[
 ['Ana sayfa','Home','Главная'],
 ['Hipodrom','Racing','Скачки'],
 ['İstatistik','Statistics','Статистика'],
+['Saha','Field work','Работы на ферме'],
+['Sahada yaptığımız çalışmalar.','Our work in the field.','Наши работы на ферме.'],
 ['Yetiştiricilik','Breeding','Разведение'],
 ['Hara','Stud Farm','Конный завод'],
 ['Kısrak Kadromuz','Broodmares','Наши кобылы'],

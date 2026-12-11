@@ -300,6 +300,7 @@ footer p{margin:4px 0}
 <a class="brand" href="#"><svg aria-hidden="true"><use href="#silks"/></svg>Çelikoğlu Ekürisi</a>
 <nav aria-label="Ana menü">
 <a href="#" data-p="">Ana sayfa</a>
+<a href="#saha" data-p="saha">Saha</a>
 <a href="#hipodrom" data-p="hipodrom">İstatistik</a>
 <a href="#yetistiricilik" data-p="yetistiricilik">Yetiştiricilik</a>
 <a href="#hara" data-p="hara">Hara</a>
@@ -327,6 +328,22 @@ footer p{margin:4px 0}
 </section>
 
 <!-- HİPODROM -->
+<!-- SAHA: sahadaki çalışmalar. Claude'daki sayfada sahibin eklediği kayıtlar (db: saha), yayındaki sitede data/saha.json -->
+<section class="page" id="p-saha">
+<div class="band"><div class="wrap" style="max-width:860px">
+<h1 style="font-size:clamp(36px,4.5vw,52px);margin-bottom:8px">Saha</h1>
+<p class="meta" style="margin:0 0 24px">Sahada yaptığımız çalışmalar.</p>
+<details class="fadd" id="s-add" hidden><summary>Yeni kayıt ekle</summary>
+<form id="s-form" novalidate autocomplete="off">
+<label>Tarih<input type="date" id="s-d" required></label>
+<label class="wide">Ne yapıldı?<textarea id="s-a" rows="3" maxlength="1500" required placeholder="Örn. Taylar padoka çıkarıldı, 3 numaralı padok sürüldü." style="font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box;resize:vertical"></textarea></label>
+<button type="submit" class="go" id="s-go">Kaydet</button>
+<span class="fcalc" id="s-msg" style="font-size:15px"></span>
+</form></details>
+<ul class="races" id="s-list"><li><div></div><div class="m">Yükleniyor…</div></li></ul>
+</div></div>
+</section>
+
 <section class="page" id="p-hipodrom">
 <div class="banner"><img src="img/hipodrom-banner.jpg" alt="Çelikoğlu Ekürisi formalı iki at çim pistte bitişe koşuyor" width="1600" height="742"></div>
 <div class="band"><div class="wrap">
@@ -1084,7 +1101,7 @@ ${s.race?`<div class="meta">${s.race}</div><ul class="wins">${s.wins.map(w=>`<li
 </article>`).join('');
 
 /* ---------- sayfa yönlendirme ---------- */
-const pages={'':'p-home',hipodrom:'p-hipodrom',yetistiricilik:'p-yetistiricilik',hara:'p-hara',kisraklar:'p-kisraklar',taylar:'p-taylar',aygirlar:'p-aygirlar',guncel:'p-guncel'};
+const pages={'':'p-home',saha:'p-saha',hipodrom:'p-hipodrom',yetistiricilik:'p-yetistiricilik',hara:'p-hara',kisraklar:'p-kisraklar',taylar:'p-taylar',aygirlar:'p-aygirlar',guncel:'p-guncel'};
 const show=()=>{
   let h=decodeURIComponent(location.hash.slice(1)),mare=null,foal=null;
   if(h.startsWith('kisrak/')){mare=h.slice(7);h='kisraklar'}else if(h.startsWith('tay/')){foal=h.slice(4);h='taylar'}else if(!(h in pages))h='';
@@ -1135,6 +1152,46 @@ fetch('data/kosular.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r
   $('g-more').addEventListener('click',()=>{lim+=60;draw()});
   draw();
 }).catch(()=>{$('g-upd').textContent='Veriler ilk güncellemeden sonra burada görünecek.';$('g-next').innerHTML='';$('g-res').innerHTML=''});
+})();
+</script>
+<script>
+/* Saha kayıtları */
+(()=>{
+const $=id=>document.getElementById(id),E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=s=>{const [d,m,y]=String(s).split('.');return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')};
+let fileRows=[],dbRows=[],owner=false,col=null;
+const draw=()=>{
+  const L=[...fileRows,...dbRows.filter(r=>!fileRows.some(f=>f.d===r.d&&f.a===r.a))].sort((a,b)=>dk(b.d).localeCompare(dk(a.d))||(b.t||0)-(a.t||0));
+  $('s-list').innerHTML=L.length?L.map(r=>{const [d,m,y]=String(r.d).split('.');const t=new Date(+y,m-1,+d);return `<li><div class="d">${+d||''}<small>${isNaN(t)?'':t.toLocaleDateString('tr-TR',{month:'short',year:'numeric'})}</small></div><div><div style="white-space:pre-line">${E(r.a)}</div>${owner&&r.id?`<button type="button" class="morebtn" data-id="${E(r.id)}" style="margin-top:6px;min-height:36px;padding:4px 12px;font-size:14px">Sil</button>`:''}</div></li>`}).join(''):'<li><div></div><div class="m">Henüz kayıt yok.</div></li>';
+};
+fetch('data/saha.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{fileRows=Array.isArray(d)?d:(d.kayitlar||[]);draw()}).catch(()=>draw());
+(async()=>{
+  let db=null,user=null;try{db=window.claude&&await window.claude.use('db');user=db&&await window.claude.use('user')}catch(e){}
+  if(!db)return;
+  col=db.collection('saha');
+  col.onSnapshot(sn=>{dbRows=sn.docs.map(x=>({...x.data(),id:x.id})).filter(r=>r&&r.d&&r.a);draw()},()=>{});
+  owner=(await user?.isOwner())??false;
+  if(!owner)return;
+  $('s-add').hidden=false;
+  const n=new Date();$('s-d').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+  let busy=false;
+  $('s-form').addEventListener('submit',async e=>{
+    e.preventDefault();if(busy)return;
+    const iso=$('s-d').value,a=$('s-a').value.trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)){$('s-msg').textContent='Tarih seçin.';return}
+    if(!a){$('s-msg').textContent='Ne yapıldığını yazın.';return}
+    const [Y,M,D]=iso.split('-'),r={d:`${D}.${M}.${Y}`,a:a.slice(0,1500),t:Date.now()};
+    busy=true;$('s-go').disabled=true;$('s-msg').textContent='Kaydediliyor…';
+    try{await col.doc(r.t.toString(36)+Math.random().toString(36).slice(2,6)).set(r);$('s-msg').textContent='Kaydedildi.';$('s-a').value=''}
+    catch(err){$('s-msg').textContent='Kaydedilemedi, tekrar deneyin.'}
+    busy=false;$('s-go').disabled=false;
+  });
+  $('s-list').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-id]');if(!b)return;
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Silinsin mi?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Sil'}},4000);return}
+    b.disabled=true;try{await col.doc(b.dataset.id).delete()}catch(err){b.disabled=false;b.textContent='Sil'}
+  });
+})();
 })();
 </script>
 <script src="i18n.js"></script>
