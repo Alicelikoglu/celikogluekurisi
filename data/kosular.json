@@ -1,7 +1,34 @@
 {
- "guncelleme": "12.12.2026 09:42",
+ "guncelleme": "12.12.2026 23:47",
  "kaynak": "TJK (tjk.org)",
- "yaklasan": [],
+ "yaklasan": [
+  {
+   "tarih": "14.12.2026",
+   "saat": "16:00",
+   "sehir": "Bursa",
+   "kosu_no": "5",
+   "kosul": "Handikap 16 /H2 , 3 ve Yukarı İngilizler, 1900 Kum",
+   "at": "RACING RAPTURE",
+   "at_id": "104126",
+   "jokey": "R.KETME AP Apranti",
+   "kilo": "61",
+   "start": "4",
+   "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=14/12/2026#229054"
+  },
+  {
+   "tarih": "14.12.2026",
+   "saat": "16:00",
+   "sehir": "Karma",
+   "kosu_no": "1",
+   "kosul": "Handikap 16 /H2 , 3 ve Yukarı İngilizler, 1900 Kum",
+   "at": "RACING RAPTURE",
+   "at_id": "104126",
+   "jokey": "R.KETME AP Apranti",
+   "kilo": "61",
+   "start": "4",
+   "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=14/12/2026#-2732976"
+  }
+ ],
  "kosular": [
   {
    "tarih": "07.12.2026",
@@ -19558,7 +19585,7 @@
    "anne": "SILKY",
    "sahip": "ÜMİT BARLIK",
    "yetistirici": "ALİ RIZA ÇELİKOĞLU (%100)",
-   "antrenor": "G.SÜTCÜ",
+   "antrenor": "G.TAŞDELEN",
    "son_kosu": "12.11.2026",
    "ikramiye": "3.005.300",
    "kaynak": [
