@@ -1,5 +1,5 @@
 {
- "guncelleme": "13.12.2026 23:39",
+ "guncelleme": "14.12.2026 10:15",
  "kaynak": "TJK (tjk.org)",
  "yaklasan": [
   {
@@ -87,7 +87,7 @@
    "ikramiye": "69.500",
    "at": "INNERBLOOM",
    "at_id": "114149",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=06/12/2026&Era=lastWeek#228917",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=06/12/2026&Era=lastMonth#228917",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=114149&KosuKodu=228917",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26120627.jpg"
   },
@@ -303,7 +303,7 @@
    "ikramiye": "",
    "at": "MR MONK",
    "at_id": "102838",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=13/11/2026&Era=lastMonth#228535",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=13/11/2026&Era=past#228535",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=102838&KosuKodu=228535",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26111344.jpg"
   },
@@ -327,7 +327,7 @@
    "ikramiye": "120.000",
    "at": "TİTANESS",
    "at_id": "112928",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=13/11/2026&Era=lastMonth#228531",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=13/11/2026&Era=past#228531",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=112928&KosuKodu=228531",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26111338.jpg"
   },
