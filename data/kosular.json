@@ -1,5 +1,5 @@
 {
- "guncelleme": "14.12.2026 10:15",
+ "guncelleme": "15.12.2026 00:00",
  "kaynak": "TJK (tjk.org)",
  "yaklasan": [
   {
@@ -40,9 +40,46 @@
    "kilo": "55",
    "start": "9 DS Tercihli Start",
    "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=15/12/2026#229074"
+  },
+  {
+   "tarih": "16.12.2026",
+   "saat": "16:30",
+   "sehir": "İstanbul",
+   "kosu_no": "6",
+   "kosul": "ŞARTLI 5/Dişi , 2 Yaşlı İngilizler, 57 kg, 1300 Sentetik",
+   "at": "SHIMMER",
+   "at_id": "113531",
+   "jokey": "A.YILDIZ",
+   "kilo": "57",
+   "start": "7",
+   "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=16/12/2026#229091"
   }
  ],
  "kosular": [
+  {
+   "tarih": "14.12.2026",
+   "sehir": "Bursa",
+   "mesafe": "1900",
+   "pist": "K:Normal",
+   "sira": "1",
+   "derece": "2.03.79",
+   "kilo": "61",
+   "jokey": "R.KETME",
+   "start": "4",
+   "ganyan": "14,4",
+   "grup": "3+İ",
+   "kosu": "5",
+   "cins": "Handikap 16",
+   "antrenor": "G.TAŞDELEN",
+   "sahip": "ÜMİT BARLIK",
+   "hp": "71",
+   "ikramiye": "630.000",
+   "at": "RACING RAPTURE",
+   "at_id": "104126",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=14/12/2026&Era=today#229054",
+   "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=104126&KosuKodu=229054",
+   "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26121445.jpg"
+  },
   {
    "tarih": "07.12.2026",
    "sehir": "Bursa",
@@ -18803,13 +18840,12 @@
    "yas": "1 y de",
    "baba": "LUXOR",
    "anne": "JUNO",
-   "sahip": "ALİ RIZA ÇELİKOĞLU",
+   "sahip": "SEMRA AKSU",
    "yetistirici": "ALİ RIZA ÇELİKOĞLU (%100)",
    "antrenor": "",
    "son_kosu": "",
    "ikramiye": "",
    "kaynak": [
-    "sahibiz",
     "yetistirdik"
    ],
    "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=119639"
@@ -19520,9 +19556,7 @@
    "kaynak": [
     "yetistirdik"
    ],
-   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=103701",
-   "dogum": "15.03.2022",
-   "hp": "83"
+   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=103701"
   },
   {
    "id": "108828",
@@ -19599,14 +19633,14 @@
    "sahip": "ÜMİT BARLIK",
    "yetistirici": "ALİ RIZA ÇELİKOĞLU (%100)",
    "antrenor": "G.TAŞDELEN",
-   "son_kosu": "12.11.2026",
-   "ikramiye": "3.005.300",
+   "son_kosu": "14.12.2026",
+   "ikramiye": "3.635.300",
    "kaynak": [
     "yetistirdik"
    ],
    "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=104126",
    "dogum": "28.03.2022",
-   "hp": "65"
+   "hp": "71"
   },
   {
    "id": "120050",
