@@ -1,33 +1,7 @@
 {
- "guncelleme": "15.12.2026 00:00",
+ "guncelleme": "15.12.2026 09:52",
  "kaynak": "TJK (tjk.org)",
  "yaklasan": [
-  {
-   "tarih": "14.12.2026",
-   "saat": "16:00",
-   "sehir": "Bursa",
-   "kosu_no": "5",
-   "kosul": "Handikap 16 /H2 , 3 ve Yukarı İngilizler, 1900 Kum",
-   "at": "RACING RAPTURE",
-   "at_id": "104126",
-   "jokey": "R.KETME AP Apranti",
-   "kilo": "61",
-   "start": "4",
-   "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=14/12/2026#229054"
-  },
-  {
-   "tarih": "14.12.2026",
-   "saat": "16:00",
-   "sehir": "Karma",
-   "kosu_no": "1",
-   "kosul": "Handikap 16 /H2 , 3 ve Yukarı İngilizler, 1900 Kum",
-   "at": "RACING RAPTURE",
-   "at_id": "104126",
-   "jokey": "R.KETME AP Apranti",
-   "kilo": "61",
-   "start": "4",
-   "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=14/12/2026#-2732976"
-  },
   {
    "tarih": "15.12.2026",
    "saat": "14:30",
@@ -76,7 +50,7 @@
    "ikramiye": "630.000",
    "at": "RACING RAPTURE",
    "at_id": "104126",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=14/12/2026&Era=today#229054",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=14/12/2026&Era=yesterday#229054",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=104126&KosuKodu=229054",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26121445.jpg"
   },
@@ -100,7 +74,7 @@
    "ikramiye": "24.500",
    "at": "MY DEAR DREAM",
    "at_id": "110283",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=07/12/2026&Era=lastWeek#228939",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=07/12/2026&Era=lastMonth#228939",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=110283&KosuKodu=228939",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26120744.jpg"
   },
@@ -316,7 +290,7 @@
    "ikramiye": "",
    "at": "ÇEVİK VAKTİ",
    "at_id": "99616",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=14/11/2026&Era=lastMonth#228557",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=14/11/2026&Era=past#228557",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=99616&KosuKodu=228557",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26111455.jpg"
   },
@@ -19556,7 +19530,9 @@
    "kaynak": [
     "yetistirdik"
    ],
-   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=103701"
+   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=103701",
+   "dogum": "15.03.2022",
+   "hp": "83"
   },
   {
    "id": "108828",
