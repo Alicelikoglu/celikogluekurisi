@@ -1,5 +1,5 @@
 {
- "guncelleme": "15.12.2026 09:52",
+ "guncelleme": "15.12.2026 23:55",
  "kaynak": "TJK (tjk.org)",
  "yaklasan": [
   {
@@ -11,7 +11,7 @@
    "at": "ÇEVİK VAKTİ",
    "at_id": "99616",
    "jokey": "M.KESKİN",
-   "kilo": "55",
+   "kilo": "55 +0.10 Fazla Kilo",
    "start": "9 DS Tercihli Start",
    "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=15/12/2026#229074"
   },
@@ -30,6 +30,30 @@
   }
  ],
  "kosular": [
+  {
+   "tarih": "15.12.2026",
+   "sehir": "Adana",
+   "mesafe": "2100",
+   "pist": "S:Nemli",
+   "sira": "2",
+   "derece": "2.13.61",
+   "kilo": "55",
+   "jokey": "M.KESKİN",
+   "start": "9",
+   "ganyan": "11,55",
+   "grup": "3+İ",
+   "kosu": "1",
+   "cins": "SATIŞ 1",
+   "antrenor": "B.DEMİRKAPU",
+   "sahip": "MEHMET CANLIKA",
+   "hp": "56",
+   "ikramiye": "154.000",
+   "at": "ÇEVİK VAKTİ",
+   "at_id": "99616",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=15/12/2026&Era=today#229074",
+   "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=99616&KosuKodu=229074",
+   "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26121511.jpg"
+  },
   {
    "tarih": "14.12.2026",
    "sehir": "Bursa",
@@ -20259,8 +20283,8 @@
    "sahip": "MEHMET CANLIKA",
    "yetistirici": "ALİ RIZA ÇELİKOĞLU (%100)",
    "antrenor": "AB.AKIL",
-   "son_kosu": "14.11.2026",
-   "ikramiye": "2.606.150",
+   "son_kosu": "15.12.2026",
+   "ikramiye": "2.760.150",
    "kaynak": [
     "yetistirdik"
    ],
