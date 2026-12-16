@@ -1,5 +1,5 @@
 {
- "guncelleme": "16.12.2026 08:53",
+ "guncelleme": "16.12.2026 23:15",
  "kaynak": "TJK (tjk.org)",
  "yaklasan": [
   {
@@ -17,6 +17,30 @@
   }
  ],
  "kosular": [
+  {
+   "tarih": "16.12.2026",
+   "sehir": "İstanbul",
+   "mesafe": "1300",
+   "pist": "S:Nemli",
+   "sira": "8",
+   "derece": "1.22.09",
+   "kilo": "57",
+   "jokey": "A.YILDIZ",
+   "start": "7",
+   "ganyan": "20,5",
+   "grup": "2İ",
+   "kosu": "6",
+   "cins": "ŞARTLI 5/Dişi",
+   "antrenor": "S.ÇİFTÇİ",
+   "sahip": "TURGAY YILDIZ",
+   "hp": "47",
+   "ikramiye": "",
+   "at": "SHIMMER",
+   "at_id": "113531",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=16/12/2026&Era=today#229091",
+   "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=113531&KosuKodu=229091",
+   "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26121636.jpg"
+  },
   {
    "tarih": "15.12.2026",
    "sehir": "Adana",
@@ -18063,7 +18087,7 @@
    "yas": "1 y dd",
    "baba": "HELLO YOUMZAIN (FR)",
    "anne": "AKAI (IRE)",
-   "sahip": "ALİ RIZA ÇELİKOĞLU",
+   "sahip": "BARIŞ TALAY",
    "yetistirici": "ALİ RIZA ÇELİKOĞLU (%100)",
    "antrenor": "",
    "son_kosu": "",
@@ -18232,9 +18256,7 @@
    "kaynak": [
     "yetistirdik"
    ],
-   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=97781",
-   "dogum": "31.01.2021",
-   "hp": "51"
+   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=97781"
   },
   {
    "id": "119983",
@@ -19080,7 +19102,7 @@
    "yas": "1 y dd",
    "baba": "NATIVE KHAN (FR)",
    "anne": "MAGIKA (GB)",
-   "sahip": "ALİ RIZA ÇELİKOĞLU",
+   "sahip": "BARIŞ TALAY",
    "yetistirici": "ALİ RIZA ÇELİKOĞLU (%100)",
    "antrenor": "",
    "son_kosu": "",
@@ -19782,7 +19804,7 @@
    "sahip": "TURGAY YILDIZ",
    "yetistirici": "ALİ RIZA ÇELİKOĞLU (%100)",
    "antrenor": "S.ÇİFTÇİ",
-   "son_kosu": "18.11.2026",
+   "son_kosu": "16.12.2026",
    "ikramiye": "1.376.000",
    "kaynak": [
     "yetistirdik"
