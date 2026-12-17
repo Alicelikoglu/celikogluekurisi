@@ -1,21 +1,7 @@
 {
- "guncelleme": "16.12.2026 23:15",
+ "guncelleme": "17.12.2026 08:54",
  "kaynak": "TJK (tjk.org)",
- "yaklasan": [
-  {
-   "tarih": "16.12.2026",
-   "saat": "16:30",
-   "sehir": "İstanbul",
-   "kosu_no": "6",
-   "kosul": "ŞARTLI 5/Dişi , 2 Yaşlı İngilizler, 57 kg, 1300 Sentetik",
-   "at": "SHIMMER",
-   "at_id": "113531",
-   "jokey": "A.YILDIZ",
-   "kilo": "57",
-   "start": "7",
-   "program": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisProgrami?QueryParameter_Tarih=16/12/2026#229091"
-  }
- ],
+ "yaklasan": [],
  "kosular": [
   {
    "tarih": "16.12.2026",
@@ -37,7 +23,7 @@
    "ikramiye": "",
    "at": "SHIMMER",
    "at_id": "113531",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=16/12/2026&Era=today#229091",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=16/12/2026&Era=yesterday#229091",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=113531&KosuKodu=229091",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26121636.jpg"
   },
@@ -61,7 +47,7 @@
    "ikramiye": "154.000",
    "at": "ÇEVİK VAKTİ",
    "at_id": "99616",
-   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=15/12/2026&Era=yesterday#229074",
+   "sonuc": "https://www.tjk.org/TR/YarisSever/Info/Page/GunlukYarisSonuclari?QueryParameter_Tarih=15/12/2026&Era=lastWeek#229074",
    "video": "https://www.tjk.org/TR/YarisSever/Info/YarisVideoAt/At?AtKodu=99616&KosuKodu=229074",
    "foto": "https://foto-cdn.tjk.org/fotoftp/2026/26121511.jpg"
   },
@@ -18256,7 +18242,9 @@
    "kaynak": [
     "yetistirdik"
    ],
-   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=97781"
+   "tjk": "https://www.tjk.org/TR/YarisSever/Query/ConnectedPage/AtKosuBilgileri?1=1&QueryParameter_AtId=97781",
+   "dogum": "31.01.2021",
+   "hp": "51"
   },
   {
    "id": "119983",
